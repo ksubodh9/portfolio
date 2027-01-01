@@ -1,0 +1,128 @@
+/* redesign.css: loaded after the base and light theme, which are unchanged.
+   Holds the 2027 additions: engineering stories, products, pipeline and story pages. */
+
+/* Nav: clear over the dark hero, original white glass once scrolled */
+.nav:not(.scrolled) { background: transparent; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.nav:not(.scrolled) .brand, .nav:not(.scrolled) .brand:hover { color: #fff; }
+.nav:not(.scrolled) .nav-links a { color: #c9d6ea; }
+.nav:not(.scrolled) .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+.nav:not(.scrolled) .nav-cta { color: #67e8f9 !important; }
+.nav:not(.scrolled) .hamburger span { background: #fff; }
+
+/* Hero: the ghost button was invisible on navy */
+.hero .btn-ghost { color: #dbe6f6; border-color: rgba(255,255,255,0.28); }
+.hero .btn-ghost:hover { color: #fff; background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.5); }
+.btn-primary { background: linear-gradient(135deg, #0891b2 0%, #1a5fd0 100%); }
+.hero-stat span { color: rgba(226,235,248,0.78); }
+.hero-stat em { display: block; font-style: normal; color: #7fdcef; font-size: 0.75rem; margin-top: 0.2rem; }
+.hero-stats { margin-bottom: 1.5rem; }
+@media (max-width: 1000px) { .scroll-hint { display: none; } }
+
+/* Section backgrounds follow the new order */
+#about, #ai-showcase, #experience, #skills, #contact { background: linear-gradient(135deg, #f0f6fc 0%, #e8f2ff 100%); }
+#projects, #products, #achievements, #philosophy { background: #fff; }
+.hero > .container { width: 100%; }
+.hero-chip { right: -14px; bottom: -34px; }
+.journey-wrap { background: none !important; margin: 0 0 3.2rem; }
+.section-title { max-width: 30ch; text-wrap: balance; }
+.section { padding: 5rem 0; }
+@media (min-width: 1000px) { .skills-grid { grid-template-columns: repeat(3, 1fr); } }
+.section-copy, .ach-card p, .philo-card p, .journey-step p { color: #4d5763; }
+
+/* Journey on phones: the year, icon and text used to collide */
+@media (max-width: 760px) {
+  .journey-step { grid-template-columns: 62px 1fr; column-gap: 1.1rem; row-gap: 0.15rem; align-items: start; }
+  .journey-year { grid-row: 1 / span 3; }
+  .journey-icon { display: none; }
+  .journey-step h3, .journey-step p { grid-column: 2; margin: 0; }
+}
+
+/* Highlights say what kind of number each one is */
+.kind { display: inline-block; margin-top: 0.9rem; font-size: 0.78rem; font-weight: 700; padding: 0.24rem 0.7rem; border-radius: 999px; }
+.k-live { color: #0b5d3b; background: #dcf5e8; } .k-test { color: #174ea6; background: #e3eefd; } .k-est { color: #7a4600; background: #fff1d6; } .k-code { color: #4a3aa7; background: #ece9fb; }
+.kind-key { display: grid; gap: 0.5rem; font-size: 0.88rem; color: #4d5763; } .kind-key .kind { margin: 0 0.5rem 0 0; }
+.philo-card .in-practice { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--text-2); }
+
+@media (max-width: 760px) {
+  .section { padding: 3.6rem 0; }
+  .ach-card, .skill-card { padding: 1.3rem; }
+  .exp-tags { display: none; }
+}
+
+/* ── Engineering ── */
+.eng-list { display: flex; flex-direction: column; gap: 1.75rem; }
+.eng-card { display: grid; grid-template-columns: 1fr 1fr; border-radius: var(--r-lg); overflow: hidden; color: #c3d0e4; }
+.eng-docintel { background: linear-gradient(135deg, #0a1830, #0b2a3d); --eng: #67e8f9; }
+.eng-laraops { background: linear-gradient(135deg, #0d1230, #24154d); color: #cfcdec; --eng: #c4b5fd; }
+.eng-maddoxpay { background: #f4f8fd; border: 1px solid #d5e0ee; color: var(--text-2); --eng: #1557b0; }
+.eng-text { padding: 2.2rem 2.6rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.95rem; }
+.eng-text p { margin: 0; }
+.eng-text h3 { margin: 0; font-size: 1.75rem; color: #fff; }
+.eng-text .eng-hook { font-size: 1.2rem; line-height: 1.45; color: #fff; }
+.eng-maddoxpay h3, .eng-maddoxpay .eng-hook { color: var(--text); }
+.eng-text a { color: var(--eng); font-weight: 600; padding: 0.5rem 0; text-decoration: underline; text-underline-offset: 4px; }
+.eng-text a:hover { color: #fff; } .eng-maddoxpay .eng-text a:hover { color: #0d3f85; }
+.eng-visual { background: rgba(0,0,0,0.22); padding: 2.2rem 2.6rem; display: flex; flex-direction: column; justify-content: center; gap: 0.75rem; }
+.ev-box { border: 1px solid rgba(255,255,255,0.28); border-radius: 12px; padding: 1rem 1.1rem; }
+.ev-box strong { display: block; color: var(--eng); } .ev-box b { color: #fff; }
+.ev-box code { font-family: var(--font-mono); font-size: 0.92rem; color: #e6eef9; overflow-wrap: anywhere; }
+.ev-box.is-good { border: 2px solid var(--eng); } .ev-box.is-bad { border-color: #b4575e; } .ev-box.is-bad strong { color: #ffb3b8; }
+.ev-line { width: 2px; height: 22px; background: var(--eng); margin-left: 1.75rem; }
+.ev-note { margin: 0; padding-left: 1.1rem; font-weight: 600; color: #d3c8ff; } .ev-note.is-bad { color: #ffb3b8; }
+.eng-figures { background: #e7f0fb; display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; align-content: center; }
+.eng-figures strong { display: block; font-family: var(--font-head); font-size: 2rem; font-weight: 800; line-height: 1.2; color: #1557b0; }
+.eng-figures .kind { display: table; margin-top: 0.6rem; }
+
+/* ── Under the hood ── */
+.how-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: center; }
+.how-points { margin: 0; display: grid; gap: 1.3rem; } .how-points dt { font-weight: 700; color: var(--text); } .how-points dd { margin: 0; }
+.how-pipeline { background: #fff; border: 1px solid #d5e0ee; border-radius: var(--r-lg); padding: 2rem; }
+.how-label { margin: 0 0 1.1rem; font-family: var(--font-mono); font-size: 0.94rem; color: #465160; }
+.how-pipeline ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.how-pipeline li { position: relative; border: 1px solid #d5e0ee; background: #f8fbff; border-radius: 14px; padding: 0.6rem 1.1rem; }
+.how-pipeline li + li::before { content: ""; position: absolute; left: 32px; top: -13px; width: 2px; height: 12px; background: #1a73e8; }
+.how-pipeline strong { display: block; color: var(--text); } .how-pipeline span { font-size: 0.94rem; color: #465160; }
+.how-pipeline .is-key { border: 2px solid #0891b2; background: #e3f6fb; }
+
+/* ── Products ── */
+.product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; }
+.product-card { border: 1px solid #d5e0ee; border-radius: var(--r-lg); overflow: hidden; background: #fff; }
+.product-media { height: 216px; overflow: hidden; display: flex; align-items: center; gap: 1.5rem; padding: 0 2.2rem; }
+.product-media p { margin: 0; font-size: 1.38rem; line-height: 1.35; font-weight: 600; } .product-media p strong { display: block; }
+.pm-bimavani { background: #123f3a; color: #f7f5ed; } .pm-bimavani strong { color: #a8e6d1; }
+.pm-hopsetu { background: #06201c; color: #eafff6; } .pm-hopsetu p { font-size: 1.55rem; } .pm-hopsetu img { border-radius: 22px; }
+.pm-bagiya { background: #16205c; justify-content: space-between; align-items: flex-start; }
+.pm-bagiya p { align-self: center; font-family: "Rozha One", serif; font-weight: 400; font-size: 2.6rem; line-height: 1; color: #ffc24a; }
+.pm-bagiya img { width: 150px; height: auto; margin-top: 1.5rem; border-radius: 16px 16px 0 0; flex: none; }
+.pm-guidora { background: #e6dff3; padding: 0; } .pm-guidora img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.product-body { padding: 1.75rem 2rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+.product-body h3 { margin: 0; font-size: 1.42rem; } .product-body p { margin: 0; } .product-body .product-status { font-size: 0.94rem; color: #465160; }
+.product-body a, .earlier a { color: #1557b0; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; } .product-body a { padding: 0.5rem 0; }
+.earlier-title { margin: 3rem 0 0.9rem; font-size: 1.42rem; }
+.earlier { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid #d5e0ee; }
+.earlier li { border-top: 1px solid #d5e0ee; padding: 0.85rem 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 2rem; }
+
+/* ── Story pages ── */
+.case-hero { min-height: 0; padding: 9rem 0 4.5rem; display: block; }
+.case-hero .container { position: relative; z-index: 2; }
+.case-hero .hero-headline { max-width: 17ch; font-size: clamp(2.2rem, 5vw, 3.6rem); text-wrap: balance; }
+.case-hero.is-product { background: var(--p); } .is-product .hero-tagline { color: var(--pa); } .is-product .hero-copy { color: #e4ebef; }
+.is-product .hero-row { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 3rem; align-items: center; }
+.hero-art { justify-self: center; max-width: 250px; height: auto; } .hero-art.is-shot { max-width: 210px; max-height: 400px; object-fit: cover; object-position: top; border-radius: 24px; } .hero-art.is-icon { max-width: 170px; border-radius: 38px; }
+.case-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 2.2rem 0 0; padding-top: 1.6rem; border-top: 1px solid rgba(255,255,255,0.22); color: #dbe5f1; font-size: 0.95rem; } .case-facts strong { display: block; color: #fff; }
+.case-two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; } .case-two p { color: #3b4552; } .case-two .section-title { max-width: 18ch; } .case-two .eyebrow { color: var(--blue); }
+.case-list { margin: 1rem 0 0; padding-left: 1.2rem; list-style: disc; color: #3b4552; } .case-list li { margin-bottom: 0.5rem; }
+.case-next { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2.5rem; }
+.section.alt { background: linear-gradient(135deg, #f0f6fc 0%, #e8f2ff 100%); }
+
+@media (max-width: 900px) {
+  .eng-card, .how-grid, .case-two, .is-product .hero-row { grid-template-columns: 1fr; } .how-grid { gap: 2.2rem; } .case-two { gap: 1.8rem; }
+  .hero-art { justify-self: start; max-width: 150px; } .hero-art.is-icon { max-width: 110px; border-radius: 26px; }
+  .case-facts { grid-template-columns: 1fr; gap: 0.9rem; } .case-hero { padding: 7rem 0 3.5rem; }
+}
+@media (max-width: 760px) {
+  .product-grid, .earlier li { grid-template-columns: 1fr; }
+  .eng-text, .eng-visual { padding: 1.6rem 1.3rem; } .how-pipeline { padding: 1.3rem; }
+  .product-media { padding: 0 1.3rem; gap: 1.1rem; height: 200px; } .pm-guidora { padding: 0; } .product-media p { font-size: 1.15rem; } .pm-hopsetu p { font-size: 1.25rem; } .pm-bagiya p { font-size: 2.2rem; }
+  .pm-bimavani img, .pm-hopsetu img { width: 84px; height: 84px; } .product-body { padding: 1.4rem 1.3rem; }
+}

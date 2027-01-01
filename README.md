@@ -52,7 +52,7 @@ uvicorn server:app --reload --port 8000
 │   │   ├── ai-showcase.html  experience.html  achievements.html
 │   │   ├── philosophy.html  contact.html  footer.html
 │   │   └── assistant.html      # the AI companion widget markup
-│   └── data/projects.json      # the projects grid, as data
+│   └── stories/                # one file per story page, built into stories/
 │
 ├── assets/
 │   ├── css/                    # portfolio-ai (base) + legacy-theme (light)
@@ -84,23 +84,21 @@ uvicorn server:app --reload --port 8000
 **A section's copy** (about, experience, skills, …): edit the matching file in
 `src/partials/` and run `npm run build`.
 
-**Projects**: edit `src/data/projects.json` — each entry is one card. Reorder the
-array to reorder the grid; entries with `"featured": true` render as wide
-flagship cards with a stat row. Two card shapes are supported:
+**Engineering and products**: edit `src/partials/projects.html` and
+`src/partials/products.html`. Each links to a story page in `src/stories/`.
 
-```jsonc
-// image card
-{ "media": { "type": "image", "src": "assets/img/projects/<name>/x.png",
-             "alt": "…", "width": 700, "height": 394 }, … }
+**Story pages**: each file in `src/stories/` starts with a title and description
+comment, and is built into `stories/` with the shared head, nav and footer. Write its
+links as if it sat at the repo root. Then `npm run build`.
 
-// designed placeholder card (no screenshot yet)
-{ "media": { "type": "placeholder", "variant": "teal", // teal | indigo
-             "icon": "fas fa-file-alt" }, … }
-```
+**Number labels**: every figure says what it is (production figure, test result or
+estimate). Change a label only when there is evidence for it.
 
-Then `npm run build`.
+**Assistant companion**: left out of `src/layout.html` until its backend is deployed.
+To turn it on, add back its two stylesheets, `<!-- include: assistant -->` and its five
+scripts (see the `staging` branch), then set the API address.
 
-> Adding a project to the grid does **not** teach the assistant about it. Also
+> Adding a project to the page does **not** teach the assistant about it. Also
 > add it to `assistant/knowledge/projects.md` and re-run `python ingest.py`.
 
 **Assistant knowledge**: edit `assistant/knowledge/*.md` (chunked and embedded)
@@ -112,6 +110,8 @@ or `profile.json` (the always-on core-facts card), then re-run
 - `assets/css/portfolio-ai.css` — the base design system (tokens + components).
 - `assets/css/portfolio-legacy-theme.css` — light "modern" theme layered on top
   (recolours tokens, keeps the hero dark). Loaded after the base.
+- `assets/css/redesign.css` — engineering stories, products, pipeline and story
+  pages. Loaded last; the two files above are unchanged by it.
 - `assets/css/assistant.css` + `bunny-widget.css` — the companion widget,
   consuming the same tokens. They share exactly one selector by design; don't
   re-declare `.asst-*` rules across both.

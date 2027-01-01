@@ -1,29 +1,55 @@
-    <!-- ===== PROJECTS ===== -->
-    <!-- Cards are generated from src/data/projects.json by scripts/build.mjs. -->
-    <!-- To add / edit / reorder projects, edit that JSON file and run `npm run build`. -->
+    <!-- ===== ENGINEERING ===== -->
     <section id="projects" class="section">
         <div class="container">
-            <p class="eyebrow" data-reveal>Featured Work</p>
-            <h2 class="section-title" data-reveal>AI products, shipped &mdash; not just notebooks.</h2>
-            <p class="section-copy" data-reveal>Each project is a case study: the problem, the solution, the architecture, and the measurable result &mdash; built on a production backend foundation.</p>
+            <p class="eyebrow" data-reveal>Engineering</p>
+            <h2 class="section-title" data-reveal>Three systems, and the decision that shaped each one</h2>
+            <p class="section-copy" data-reveal>Each story covers the problem, the design, what went wrong and what the fix cost.</p>
 
-            <div class="project-filters" data-reveal role="tablist" aria-label="Filter projects by category">
-                <button class="project-filter is-active" data-filter="all" role="tab" aria-selected="true">All <span class="pf-count">8</span></button>
-                <button class="project-filter" data-filter="genai" role="tab" aria-selected="false"><i class="fas fa-robot" aria-hidden="true"></i> Gen AI <span class="pf-count">4</span></button>
-                <button class="project-filter" data-filter="ml" role="tab" aria-selected="false"><i class="fas fa-brain" aria-hidden="true"></i> ML <span class="pf-count">3</span></button>
-                <button class="project-filter" data-filter="backend" role="tab" aria-selected="false"><i class="fas fa-server" aria-hidden="true"></i> Backend <span class="pf-count">1</span></button>
-            </div>
+            <div class="eng-list">
+                <article class="eng-card eng-docintel" data-reveal>
+                    <div class="eng-text">
+                        <h3>DocIntel</h3>
+                        <p class="eng-hook">Search worked on my machine and found nothing in production.</p>
+                        <p>The vectors lived on a disk the host wiped at every restart. I moved them into the same Postgres database as the documents, so they can't drift apart again.</p>
+                        <p>Answers cite the page and clause. Gemini, Groq, OpenAI and Anthropic sit behind one interface with fallback.</p>
+                        <a href="stories/docintel.html">Read how the fix works</a>
+                    </div>
+                    <div class="eng-visual">
+                        <div class="ev-box is-bad"><strong>Before</strong><code>Retrieved 0 chunks in 0.68s</code></div>
+                        <div class="ev-box"><b>Documents</b> in Postgres, <b>vectors</b> in Chroma on a temporary disk</div>
+                        <span class="ev-line" aria-hidden="true"></span>
+                        <div class="ev-box is-good"><strong>After</strong>Documents and vectors in one Postgres database, with pgvector</div>
+                    </div>
+                </article>
 
-            <div class="project-grid project-grid--featured" data-reveal id="projectGridFeatured">
-<!-- projects:featured -->
-            </div>
+                <article class="eng-card eng-laraops" data-reveal>
+                    <div class="eng-text">
+                        <h3>LaraOpsCopilot</h3>
+                        <p class="eng-hook">How do you let a model write SQL against a live database?</p>
+                        <p>You don't trust it. The AI service parses the query, the Laravel app parses it again, and by default a person approves it before it runs.</p>
+                        <p>Three agents cover data, logs and documentation. An offline mode runs the whole system without a paid model.</p>
+                        <a href="resources/case-studies/portfolio-laraopscopilot-sanitized.html">Read the SQL guard story</a>
+                    </div>
+                    <div class="eng-visual">
+                        <div class="ev-box"><code>DELETE FROM orders WHERE …</code></div>
+                        <p class="ev-note is-bad">Stopped: not a SELECT</p>
+                        <div class="ev-box is-good"><code>SELECT status, COUNT(*) FROM orders GROUP BY status</code></div>
+                        <p class="ev-note">Parsed twice, then waiting for approval</p>
+                    </div>
+                </article>
 
-            <div class="projects-divider" data-reveal>
-                <span class="projects-divider__label">All Projects</span>
-            </div>
-
-            <div class="project-grid project-grid--all" data-reveal id="projectGrid">
-<!-- projects:rest -->
+                <article class="eng-card eng-maddoxpay" data-reveal>
+                    <div class="eng-text">
+                        <h3>MaddoxPay</h3>
+                        <p class="eng-hook">A payments platform, where a wrong number is somebody's money.</p>
+                        <p>At Vayam Technologies I build the services behind recharges, bank payouts and biometric banking. The support assistant I'm building for its agents is now in testing.</p>
+                        <a href="resources/case-studies/portfolio-fintech-platform-sanitized.html">Read the MaddoxPay work</a>
+                    </div>
+                    <div class="eng-visual eng-figures">
+                        <div><strong>100K+</strong>transactions a month<span class="kind k-live">Production figure</span></div>
+                        <div><strong>₹1M+</strong>paid out a day<span class="kind k-live">Production figure</span></div>
+                    </div>
+                </article>
             </div>
         </div>
     </section>

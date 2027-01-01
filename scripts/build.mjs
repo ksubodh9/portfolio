@@ -2,8 +2,8 @@
 /**
  * Static site builder — zero dependencies.
  *
- * Assembles src/layout.html + src/partials/*.html + src/data/projects.json
- * into a single static index.html at the repo root.
+ * Assembles src/layout.html + src/partials/*.html into index.html at the repo root,
+ * and each src/stories/*.html into stories/*.html with the same head, nav and footer.
  *
  * Usage:
  *   node scripts/build.mjs        # build once
@@ -11,10 +11,10 @@
  *
  * Include syntax inside layout/partials:  <!-- include: name -->
  *   -> inlines src/partials/name.html (recursively).
- * Projects grid:  <!-- projects:cards -->  inside partials/projects.html
- *   -> rendered from src/data/projects.json.
+ * A story file starts with  <!-- story: {"title": "…", "description": "…"} -->
+ *   Write its links as if it sat at the repo root; the build adds "../".
  */
-import { readFileSync, writeFileSync, watch, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, watch, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -23,88 +23,6 @@ const SRC = join(ROOT, "src");
 const PARTIALS = join(SRC, "partials");
 
 const read = (p) => readFileSync(p, "utf8");
-
-/* ---------- projects grid ---------- */
-const CATEGORIES = {
-  genai:   { label: "Gen AI",  cls: "cat-genai" },
-  ml:      { label: "ML",      cls: "cat-ml" },
-  backend: { label: "Backend", cls: "cat-backend" },
-};
-
-function renderProject(p) {
-  const indent = "                ";
-  const cat = CATEGORIES[p.category] || { label: p.type, cls: "cat-genai" };
-  const flag = p.featured
-    ? `\n                        <span class="project-flag"><i class="fas fa-star" aria-hidden="true"></i> Flagship</span>`
-    : "";
-
-  const media =
-    p.media.type === "placeholder"
-      ? `<a class="project-image ph ph-${p.media.variant}" href="${p.cardHref}" target="_blank" rel="noopener noreferrer" aria-label="${p.cardAria}">${flag}
-                        <div class="ph-dots" aria-hidden="true"></div>
-                        <i class="${p.media.icon} ph-icon" aria-hidden="true"></i>
-                        <div class="project-overlay" aria-hidden="true">
-                            <span><i class="${p.overlay.icon}"></i> ${p.overlay.label}</span>
-                        </div>
-                    </a>`
-      : `<a class="project-image" href="${p.cardHref}" target="_blank" rel="noopener noreferrer" aria-label="${p.cardAria}">${flag}
-                        <img src="${p.media.src}" alt="${p.media.alt}" loading="lazy" width="${p.media.width}" height="${p.media.height}">
-                        <div class="project-overlay" aria-hidden="true">
-                            <span><i class="${p.overlay.icon}"></i> ${p.overlay.label}</span>
-                        </div>
-                    </a>`;
-
-  // Flagships get a headline stat row + more chips; standard cards stay lean.
-  const chipLimit = p.featured ? 6 : 4;
-  const chips = p.chips
-    ? `
-                        <div class="project-service-chips">
-                            ${p.chips.slice(0, chipLimit).map((c) => `<span>${c}</span>`).join("")}
-                        </div>`
-    : "";
-
-  const stats = (p.featured && p.stats)
-    ? `
-                        <div class="project-stats">
-                            ${p.stats
-                              .map((s) => `<span><i class="${s.icon}" aria-hidden="true"></i> ${s.text}</span>`)
-                              .join("\n                            ")}
-                        </div>`
-    : "";
-
-  const cls = p.featured ? "project-card is-flagship" : "project-card";
-
-  return `${indent}<article class="${cls}" data-category="${p.category || "genai"}">
-                    ${media}
-                    <div class="project-body">
-                        <div class="project-meta">
-                            <span class="project-cat ${cat.cls}">${cat.label}</span>
-                            <span class="project-tech">${p.tech}</span>
-                        </div>
-                        <h3>${p.title}</h3>
-                        <p class="project-desc">${p.descHtml}</p>${stats}${chips}
-                        <a class="project-link" href="${p.link.href}" target="_blank" rel="noopener noreferrer">
-                            ${p.link.label} <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                        </a>
-                    </div>
-                </article>`;
-}
-
-function renderProjects(filter) {
-  const data = JSON.parse(read(join(SRC, "data", "projects.json")));
-  const list =
-    filter === "featured"
-      ? data.filter((p) => p.featured)
-      : filter === "rest"
-      ? data.filter((p) => !p.featured)
-      : data;
-  return list.map(renderProject).join("\n\n");
-}
-
-function projectsCount() {
-  const data = JSON.parse(read(join(SRC, "data", "projects.json")));
-  return `${data.length}+`;
-}
 
 /* ---------- includes ---------- */
 function resolveIncludes(html, seen = new Set()) {
@@ -117,17 +35,41 @@ function resolveIncludes(html, seen = new Set()) {
   });
 }
 
+/* ---------- story pages ---------- */
+function buildStories(home, banner) {
+  const dir = join(SRC, "stories");
+  mkdirSync(join(ROOT, "stories"), { recursive: true });
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  const mainStart = home.indexOf('<main id="main">') + '<main id="main">'.length;
+  const mainEnd = home.indexOf("</main>");
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".html"))) {
+    const raw = read(join(dir, file));
+    const m = raw.match(/^<!-- story: (\{.*?\}) -->\n/);
+    if (!m) throw new Error(`Missing story header: ${file}`);
+    const meta = JSON.parse(m[1]);
+    const url = `https://ksubodh9.github.io/portfolio/stories/${file}`;
+    let page = home.slice(0, mainStart) + "\n" + raw.slice(m[0].length) + home.slice(mainEnd);
+    page = page
+      .replace(/<title>.*?<\/title>/, () => `<title>${esc(meta.title)}</title>`)
+      .replace(/(<meta (?:name|property)="(?:og:|twitter:)?title" content=")[^"]*/g, (_, a) => a + esc(meta.title))
+      .replace(/(<meta (?:name|property)="(?:og:|twitter:)?description" content=")[^"]*/g, (_, a) => a + esc(meta.description))
+      .replace(/(<link rel="canonical" href=")[^"]*/, (_, a) => a + url)
+      .replace(/(<meta property="og:url" content=")[^"]*/, (_, a) => a + url)
+      .replace(/\s*<!-- JSON-LD -->[\s\S]*?<\/script>/, "")
+      .replace(/(href|src)="(assets|resources|stories|privacy|terms)/g, '$1="../$2')
+      .replace(/href="#(?!main")/g, 'href="../index.html#');
+    writeFileSync(join(ROOT, "stories", file), banner + page);
+  }
+}
+
 /* ---------- build ---------- */
 function build() {
   let html = resolveIncludes(read(join(SRC, "layout.html")));
-  html = html.replace(/[ \t]*<!--\s*projects:featured\s*-->/, renderProjects("featured"));
-  html = html.replace(/[ \t]*<!--\s*projects:rest\s*-->/, renderProjects("rest"));
-  html = html.replace(/[ \t]*<!--\s*projects:cards\s*-->/, renderProjects());
-  html = html.replace(/<!--\s*projects:count\s*-->/, projectsCount());
   const banner =
     "<!--\n  THIS FILE IS GENERATED — do not edit directly.\n" +
     "  Edit the sources in src/ (partials + data), then run: npm run build\n-->\n";
   writeFileSync(join(ROOT, "index.html"), banner + html);
+  buildStories(html, banner);
   console.log(`[build] index.html written (${html.length} bytes) ${new Date().toLocaleTimeString()}`);
 }
 

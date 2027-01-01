@@ -1,0 +1,56 @@
+<!-- story: {"title": "BimaVani | Subodh Kumar", "description": "How BimaVani checks a refused insurance claim against the policy, and why the model never has the last word."} -->
+    <header class="hero case-hero is-product" style="--p: #123f3a; --pa: #a8e6d1">
+        <div class="container hero-row">
+            <div>
+                <p class="hero-tagline">BimaVani</p>
+                <h1 class="hero-headline">A second opinion on a refused claim</h1>
+                <p class="hero-copy">A refusal letter cites clauses most people never read. BimaVani opens the policy and checks each reason the insurer gives.</p>
+            </div>
+            <img class="hero-art " src="assets/img/products/bimavani-owl.png" alt="The BimaVani owl">
+        </div>
+        <div class="container"><div class="case-facts"><div><strong>My part</strong>Product, backend, retrieval and the Android app</div><div><strong>Built with</strong>DocIntel, FastAPI, Postgres with pgvector, React Native</div><div><strong>Where it stands</strong>Android app in development, no public release yet</div></div></div>
+    </header>
+
+    <section class="section">
+        <div class="container case-two">
+            <div data-reveal>
+                <p class="eyebrow">The problem</p>
+                <h2 class="section-title">Was the insurer right?</h2>
+                <p>The letter says a clause excludes the claim. The policy is long, and the person reading it is already having a hard time.</p>
+                <p>A chatbot that answers confidently and wrongly would make that worse. So the model reads and suggests, and ordinary code has the last word.</p>
+            </div>
+            <div class="rag-diagram" data-reveal>
+                <div class="rag-title">One refusal letter</div>
+                <div class="rag-flow">
+                    <div class="rag-node"><div class="rag-node-icon"><i class="fas fa-list-ul"></i></div><div><strong>Model lists the reasons</strong><span>each with a quote from the letter</span></div></div>
+                    <div class="rag-arrow">↓</div>
+                    <div class="rag-node"><div class="rag-node-icon"><i class="fas fa-search"></i></div><div><strong>Code finds the clause</strong><span>looked up by its number</span></div></div>
+                    <div class="rag-arrow">↓</div>
+                    <div class="rag-node"><div class="rag-node-icon"><i class="fas fa-balance-scale"></i></div><div><strong>Model gives a verdict</strong><span>on one reason at a time</span></div></div>
+                    <div class="rag-arrow">↓</div>
+                    <div class="rag-node is-key"><div class="rag-node-icon"><i class="fas fa-check-double"></i></div><div><strong>Code checks the quotes</strong><span>no source, no quote</span></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section alt">
+        <div class="container">
+            <p class="eyebrow" data-reveal>The engineering</p>
+            <h2 class="section-title" data-reveal>What the model isn't allowed to decide</h2>
+            <p class="section-copy" data-reveal>Each rule exists because a plausible mistake here could cost a family money.</p>
+            <div class="ach-grid">
+                <div class="ach-card" data-reveal><div class="ach-icon"><i class="fas fa-quote-right"></i></div><h3>Quotes must exist</h3><p>A quote that isn't in the document word for word is dropped. Without evidence, the finding becomes “needs more information”.</p></div>
+                <div class="ach-card" data-reveal><div class="ach-icon"><i class="fas fa-calendar-alt"></i></div><h3>Dates are calculated</h3><p>Waiting periods come from arithmetic on the policy dates. The model never estimates them.</p></div>
+                <div class="ach-card" data-reveal><div class="ach-icon"><i class="fas fa-folder-open"></i></div><h3>Every document gets a turn</h3><p>Each document has its own share of the evidence, so a long policy can't crowd out a one-page proposal form.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container case-two" style="align-items: start">
+            <div data-reveal><h2 class="section-title">Working today</h2><ul class="case-list"><li>Claim Check runs from letter to report</li><li>Scan, upload or share a document to the app</li><li>See the page and clause behind an answer</li></ul></div>
+            <div data-reveal><h2 class="section-title">Not done or proven yet</h2><ul class="case-list"><li>Accuracy on real claims. The test set has four cases, three based on published ombudsman decisions.</li><li>Whether people trust it enough to act on it</li></ul></div>
+        </div>
+        <div class="container case-next"><a class="btn btn-primary" href="stories/docintel.html">See the engine: DocIntel</a><a class="btn btn-secondary" href="#products">All products</a></div>
+    </section>
