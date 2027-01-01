@@ -1,0 +1,56 @@
+<!-- story: {"title": "HopSetu | Subodh Kumar", "description": "How HopSetu moves text and files between two phones with encryption and no server."} -->
+    <header class="hero case-hero is-product" style="--p: #06201c; --pa: #7fe3b9">
+        <div class="container hero-row">
+            <div>
+                <p class="hero-tagline">HopSetu</p>
+                <h1 class="hero-headline">Copy on one phone. Paste on the other.</h1>
+                <p class="hero-copy">HopSetu sends text, files and chat directly between phones, encrypted, with no account and no server in the middle.</p>
+            </div>
+            <img class="hero-art is-icon" src="assets/img/products/hopsetu-icon.png" alt="HopSetu app icon">
+        </div>
+        <div class="container"><div class="case-facts"><div><strong>My part</strong>Product, protocol and both apps</div><div><strong>Built with</strong>Flutter, Kotlin, AES-256-GCM, Wi-Fi and Bluetooth</div><div><strong>Where it stands</strong>Early access on Android</div></div></div>
+    </header>
+
+    <section class="section">
+        <div class="container case-two">
+            <div data-reveal>
+                <p class="eyebrow">The problem</p>
+                <h2 class="section-title">Two phones on one desk, and no simple way across</h2>
+                <p>Sending yourself a link usually means a chat app, an account and someone else's server.</p>
+                <p>HopSetu pairs two phones with a QR code. After that they talk to each other directly.</p>
+            </div>
+            <div class="rag-diagram" data-reveal>
+                <div class="rag-title">One copied link</div>
+                <div class="rag-flow">
+                    <div class="rag-node"><div class="rag-node-icon"><i class="fas fa-copy"></i></div><div><strong>Copy on the first phone</strong><span>then one tap to send</span></div></div>
+                    <div class="rag-arrow">↓</div>
+                    <div class="rag-node"><div class="rag-node-icon"><i class="fas fa-key"></i></div><div><strong>Both phones prove the key</strong><span>fresh keys for each connection</span></div></div>
+                    <div class="rag-arrow">↓</div>
+                    <div class="rag-node"><div class="rag-node-icon"><i class="fas fa-wifi"></i></div><div><strong>Wi-Fi carries it</strong><span>Bluetooth when there is none</span></div></div>
+                    <div class="rag-arrow">↓</div>
+                    <div class="rag-node is-key"><div class="rag-node-icon"><i class="fas fa-check-double"></i></div><div><strong>The second phone checks it</strong><span>then it is ready to paste</span></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section alt">
+        <div class="container">
+            <p class="eyebrow" data-reveal>The engineering</p>
+            <h2 class="section-title" data-reveal>Designed as if someone is listening</h2>
+            <p class="section-copy" data-reveal>The part of the app that moves data never sees anything except encrypted bytes.</p>
+            <div class="ach-grid">
+                <div class="ach-card" data-reveal><div class="ach-icon"><i class="fas fa-sync-alt"></i></div><h3>New keys every time</h3><p>Each connection makes its own keys, so a stolen pairing key can't open earlier Wi-Fi traffic.</p></div>
+                <div class="ach-card" data-reveal><div class="ach-icon"><i class="fas fa-hand-pointer"></i></div><h3>One tap, on purpose</h3><p>Android stops apps reading the clipboard in the background. Sending takes a tap, and the app doesn't pretend otherwise.</p></div>
+                <div class="ach-card" data-reveal><div class="ach-icon"><i class="fas fa-hourglass-half"></i></div><h3>A short memory</h3><p>If the other phone drops out, the encrypted message waits in memory for up to five minutes, then it is gone.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container case-two" style="align-items: start">
+            <div data-reveal><h2 class="section-title">Working today</h2><ul class="case-list"><li>Text, images and files of any size over Wi-Fi</li><li>Text over Bluetooth, up to 50 KB</li><li>Rooms for group chat on the same network</li></ul></div>
+            <div data-reveal><h2 class="section-title">Not done or proven yet</h2><ul class="case-list"><li>The iPhone app is written but has never been compiled</li><li>Wider testing across phone makers</li></ul></div>
+        </div>
+        <div class="container case-next"><a class="btn btn-primary" href="stories/bagiya-bagaur.html">Next: Bagiya Bagaur</a><a class="btn btn-secondary" href="#products">All products</a></div>
+    </section>

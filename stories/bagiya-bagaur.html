@@ -1,0 +1,167 @@
+<!--
+  THIS FILE IS GENERATED — do not edit directly.
+  Edit the sources in src/ (partials + data), then run: npm run build
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f0f6fc">
+
+    <!-- Primary SEO -->
+    <title>Bagiya Bagaur | Subodh Kumar</title>
+    <meta name="description" content="How one rules engine runs a traditional board game in the app and referees it online.">
+    <meta name="keywords" content="Subodh Kumar, AI Engineer, Machine Learning Engineer, Generative AI Engineer, GenAI, RAG Developer, FastAPI Developer, Data Scientist, LLM, Vector Database, FAISS, Embeddings, Semantic Search, Predictive Analytics, Backend Engineer, Python, scikit-learn, XGBoost, NL2SQL, AI Agents, AI Safety, OpenAPI, Hexagonal Architecture, DDD">
+    <meta name="author" content="Subodh Kumar">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://ksubodh9.github.io/portfolio/stories/bagiya-bagaur.html">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Subodh Kumar — AI/ML Engineer">
+    <meta property="og:title" content="Bagiya Bagaur | Subodh Kumar">
+    <meta property="og:description" content="How one rules engine runs a traditional board game in the app and referees it online.">
+    <meta property="og:image" content="https://ksubodh9.github.io/portfolio/assets/img/og-cover.jpg">
+    <meta property="og:url" content="https://ksubodh9.github.io/portfolio/stories/bagiya-bagaur.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bagiya Bagaur | Subodh Kumar">
+    <meta name="twitter:description" content="How one rules engine runs a traditional board game in the app and referees it online.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=Poppins:wght@600;700;800;900&family=Rozha+One&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="../assets/vendor/fontawesome/css/all.css" rel="stylesheet">
+    <link href="../assets/css/portfolio-ai.css" rel="stylesheet">
+    <link href="../assets/css/portfolio-legacy-theme.css" rel="stylesheet">
+    <link href="../assets/css/redesign.css" rel="stylesheet">
+    <link rel="icon" href="../assets/img/favicon.png">
+</head>
+<body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scroll-progress" id="scrollProgress" role="progressbar" aria-hidden="true"></div>
+
+    <!-- ===== NAV ===== -->
+    <nav class="nav" id="navbar" aria-label="Primary">
+        <div class="nav-inner">
+            <a class="brand" href="../index.html#home" aria-label="Subodh Kumar — home">
+                <span class="brand-mark" aria-hidden="true">SK</span>
+                <span>Subodh Kumar</span>
+            </a>
+            <ul class="nav-links" id="navLinks" role="list">
+                <li><a href="../index.html#projects">Work</a></li>
+                <li><a href="../index.html#products">Products</a></li>
+                <li><a href="../index.html#experience">Experience</a></li>
+                <li><a href="../index.html#skills">Skills</a></li>
+                <li><a href="../index.html#about">About</a></li>
+                <li><a class="nav-cta" href="../index.html#contact">Let's talk</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true" role="dialog" aria-label="Navigation">
+        <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">&times;</button>
+        <ul role="list">
+            <li><a href="../index.html#projects" class="mob-link">Work</a></li>
+            <li><a href="../index.html#products" class="mob-link">Products</a></li>
+            <li><a href="../index.html#experience" class="mob-link">Experience</a></li>
+            <li><a href="../index.html#skills" class="mob-link">Skills</a></li>
+            <li><a href="../index.html#about" class="mob-link">About</a></li>
+            <li><a href="../index.html#contact" class="mob-link mob-cta">Let's talk</a></li>
+        </ul>
+    </div>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <main id="main">
+    <header class="hero case-hero is-product" style="--p: #16205c; --pa: #ffc24a">
+        <div class="container hero-row">
+            <div>
+                <p class="hero-tagline">Bagiya Bagaur</p>
+                <h1 class="hero-headline">A village board game, rebuilt for the phone</h1>
+                <p class="hero-copy">18 Goti, also called Sipahi Kat, is a traditional strategy game of rural Uttar Pradesh. Bagiya Bagaur sets it in a garden and lets you play a friend on another phone.</p>
+            </div>
+            <img class="hero-art is-shot" src="../assets/img/products/bagiya-game.jpg" alt="A Bagiya Bagaur game in progress">
+        </div>
+        <div class="container"><div class="case-facts"><div><strong>My part</strong>Game design, rules engine, app and online server</div><div><strong>Built with</strong>React Native, Node, Cloudflare Durable Objects</div><div><strong>Where it stands</strong>In closed testing on Google Play</div></div></div>
+    </header>
+
+    <section class="section">
+        <div class="container case-two">
+            <div data-reveal>
+                <p class="eyebrow">The problem</p>
+                <h2 class="section-title">The phone in your hand can't be the referee</h2>
+                <p>Online, each player's app says what move it made. A modified app could say anything.</p>
+                <p>So the app only asks. The server holds the real game and checks each move before anyone sees it.</p>
+            </div>
+            <div class="rag-diagram" data-reveal>
+                <div class="rag-title">One online move</div>
+                <div class="rag-flow">
+                    <div class="rag-node"><div class="rag-node-icon"><i class="fas fa-chess-pawn"></i></div><div><strong>A player moves</strong><span>the app sends a request</span></div></div>
+                    <div class="rag-arrow">↓</div>
+                    <div class="rag-node"><div class="rag-node-icon"><i class="fas fa-server"></i></div><div><strong>The room holds the real game</strong><span>one server object per room</span></div></div>
+                    <div class="rag-arrow">↓</div>
+                    <div class="rag-node is-key"><div class="rag-node-icon"><i class="fas fa-gavel"></i></div><div><strong>The same rules engine checks it</strong><span>shared with the app</span></div></div>
+                    <div class="rag-arrow">↓</div>
+                    <div class="rag-node"><div class="rag-node-icon"><i class="fas fa-users"></i></div><div><strong>Both phones update</strong><span>only if the move is legal</span></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section alt">
+        <div class="container">
+            <p class="eyebrow" data-reveal>The engineering</p>
+            <h2 class="section-title" data-reveal>One set of rules, used everywhere</h2>
+            <p class="section-copy" data-reveal>The rules are written once and shared, so the app and the server can't disagree about what is legal.</p>
+            <div class="ach-grid">
+                <div class="ach-card" data-reveal><div class="ach-icon"><i class="fas fa-brain"></i></div><h3>An opponent that plans</h3><p>The computer player looks several turns ahead, including chains of captures, and runs on the phone itself.</p></div>
+                <div class="ach-card" data-reveal><div class="ach-icon"><i class="fas fa-mobile-alt"></i></div><h3>A screen that stays smooth</h3><p>The search pauses every few milliseconds, so the board keeps responding while it thinks.</p></div>
+                <div class="ach-card" data-reveal><div class="ach-icon"><i class="fas fa-sync"></i></div><h3>The cost of sharing</h3><p>When a rule changes, the app and the server have to be updated together.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container case-two" style="align-items: start">
+            <div data-reveal><h2 class="section-title">Working today</h2><ul class="case-list"><li>Ten garden boards, each with two or more levels</li><li>Play the computer, or pass and play on one phone</li><li>Play a friend online with a room code</li></ul></div>
+            <div data-reveal><h2 class="section-title">Not done or proven yet</h2><ul class="case-list"><li>A public release</li><li>Confirming the rules against regional variants</li></ul></div>
+        </div>
+        <div class="container case-next"><a class="btn btn-primary" href="../stories/guidora.html">Next: Guidora AI</a><a class="btn btn-secondary" href="../index.html#products">All products</a></div>
+    </section>
+</main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" role="contentinfo">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="brand-mark" aria-hidden="true">SK</span>
+                <div><strong>Subodh Kumar</strong><p>AI / ML Engineer · Generative AI</p></div>
+            </div>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="../index.html#projects">Work</a>
+                <a href="../index.html#products">Products</a>
+                <a href="../index.html#experience">Experience</a>
+                <a href="../index.html#skills">Skills</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#contact">Contact</a>
+                </nav>
+            <div class="footer-social">
+                <a href="https://www.linkedin.com/in/er-subodh-kumar/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/ksubodh9" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="mailto:subodh.24fd@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>&copy; <span id="footer-year">2026</span> Subodh Kumar · AI / ML Engineer. Designed &amp; built from scratch.</p></div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js" defer></script>
+    <script src="../assets/js/portfolio-ai.js" defer></script>
+</body>
+</html>

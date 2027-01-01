@@ -1,0 +1,56 @@
+<!-- story: {"title": "Guidora AI | Subodh Kumar", "description": "How Guidora ranks career options with a fixed scoring engine and explains them through an AI mentor."} -->
+    <header class="hero case-hero is-product" style="--p: #2a2380; --pa: #9fe8e4">
+        <div class="container hero-row">
+            <div>
+                <p class="hero-tagline">Guidora AI</p>
+                <h1 class="hero-headline">Career advice that explains its reasons</h1>
+                <p class="hero-copy">Guidora scores a person's answers with fixed rules, then lets them talk the result through with Mentor X, an AI mentor.</p>
+            </div>
+            <img class="hero-art is-shot" src="assets/img/products/guidora-door.jpg" alt="">
+        </div>
+        <div class="container"><div class="case-facts"><div><strong>My part</strong>The complete AI layer: Mentor X, its architecture, prompts and integration</div><div><strong>Built with</strong>FastAPI, Groq with a local Ollama fallback, Docker</div><div><strong>Where it stands</strong>Built and containerised, not public yet</div></div></div>
+    </header>
+
+    <section class="section">
+        <div class="container case-two">
+            <div data-reveal>
+                <p class="eyebrow">The problem</p>
+                <h2 class="section-title">Advice you can't question isn't much use</h2>
+                <p>If a model simply names a career, nobody can see why, and asking twice may give two answers.</p>
+                <p>In Guidora the ranking comes from a formula that gives the same result every time. The model explains and discusses. It doesn't pick.</p>
+            </div>
+            <div class="rag-diagram" data-reveal>
+                <div class="rag-title">One assessment</div>
+                <div class="rag-flow">
+                    <div class="rag-node"><div class="rag-node-icon"><i class="fas fa-clipboard-list"></i></div><div><strong>Answers</strong><span>each on a scale of 1 to 5</span></div></div>
+                    <div class="rag-arrow">↓</div>
+                    <div class="rag-node is-key"><div class="rag-node-icon"><i class="fas fa-calculator"></i></div><div><strong>Scoring engine</strong><span>fixed weights, same result every time</span></div></div>
+                    <div class="rag-arrow">↓</div>
+                    <div class="rag-node"><div class="rag-node-icon"><i class="fas fa-sort-amount-down"></i></div><div><strong>Ranked areas</strong><span>each with an explanation</span></div></div>
+                    <div class="rag-arrow">↓</div>
+                    <div class="rag-node"><div class="rag-node-icon"><i class="fas fa-comments"></i></div><div><strong>Mentor X</strong><span>talks it through</span></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section alt">
+        <div class="container">
+            <p class="eyebrow" data-reveal>The engineering</p>
+            <h2 class="section-title" data-reveal>An AI mentor that has to behave</h2>
+            <p class="section-copy" data-reveal>Mentor X is built to keep working, keep its character and stay within limits.</p>
+            <div class="ach-grid">
+                <div class="ach-card" data-reveal><div class="ach-icon"><i class="fas fa-random"></i></div><h3>A second model in reserve</h3><p>If the main provider fails, a local model can answer, so the conversation doesn't simply stop.</p></div>
+                <div class="ach-card" data-reveal><div class="ach-icon"><i class="fas fa-sliders-h"></i></div><h3>Behaviour kept as settings</h3><p>The mentor's voice, limits and examples live in one configuration file, separate from the code.</p></div>
+                <div class="ach-card" data-reveal><div class="ach-icon"><i class="fas fa-shield-alt"></i></div><h3>It refuses to start unsafely</h3><p>In production mode, the app won't start if its security settings are weak or missing.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container case-two" style="align-items: start">
+            <div data-reveal><h2 class="section-title">Working today</h2><ul class="case-list"><li>Assessment, ranking and explanations</li><li>Mentor X, with saved conversations for signed-in users</li><li>The whole app in Docker</li></ul></div>
+            <div data-reveal><h2 class="section-title">Not done or proven yet</h2><ul class="case-list"><li>A public launch. It still needs a domain and email sending set up.</li><li>Feedback from real students</li></ul></div>
+        </div>
+        <div class="container case-next"><a class="btn btn-primary" href="stories/bimavani.html">Next: BimaVani</a><a class="btn btn-secondary" href="#products">All products</a></div>
+    </section>

@@ -311,7 +311,7 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
 
 /* ─── CONTRIBUTION TABLE ─────────────────────────────────────────────── */
 .ctable-wrap { background: var(--card); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; }
-.ctrow { display: grid; grid-template-columns: 1.2fr 1.5fr 1.3fr; border-bottom: 1px solid var(--border); }
+.ctrow { display: grid; grid-template-columns: 1fr 2.6fr; border-bottom: 1px solid var(--border); }
 .ctrow:last-child { border-bottom: none; }
 .ctrow.head { background: var(--card2); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); }
 .ctcell { padding: 14px 18px; font-size: 13px; color: var(--muted); }
@@ -335,8 +335,6 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
   .nav-links{display:none}
   .sband-g{grid-template-columns:repeat(3,1fr)}
   .wallet-grid,.comm-grid{grid-template-columns:1fr}
-  .ctrow{grid-template-columns:1fr 1fr}
-  .ctrow .ctcell:last-child{display:none}
 }
 @media(max-width:600px) {
   .sband-g{grid-template-columns:repeat(2,1fr)}
@@ -348,7 +346,6 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
 
 <div class="prog-bar"><div class="prog-fill" id="prog"></div></div>
 
-<!-- NAV -->
 <nav class="nav">
   <div style="display:flex;align-items:center;gap:16px;">
     <a href="../../index.html" class="nav-back">&#8592; Portfolio</a>
@@ -368,14 +365,12 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
   </div>
 </nav>
 
-<!-- HERO -->
 <section class="hero">
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
   <div class="hero-orbs"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
   <div class="hero-inner">
 
-    <!-- Left: editorial text -->
     <div class="hero-left">
       <div class="hero-eyebrow">&#9679;&nbsp; Production Case Study &nbsp;·&nbsp; 2023 – Present</div>
       <h1 class="hero-title"><span class="gt">MaddoxPay</span></h1>
@@ -402,7 +397,6 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
       <div class="hero-scroll-cue"><span></span> Scroll to explore the full platform</div>
     </div>
 
-    <!-- Right: stat panel -->
     <div class="hero-right">
       <div class="hero-panel">
         <div class="hero-panel-top">
@@ -419,7 +413,7 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
             <div class="hkl">Debit + Credit Engine</div>
           </div>
           <div class="hkpi">
-            <div class="hkv">Axis + IDBI</div>
+            <div class="hkv">Two banks</div>
             <div class="hkl">Bank-direct integrations</div>
           </div>
           <div class="hkpi">
@@ -455,7 +449,6 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
   </div>
 </section>
 
-<!-- STAT BAND -->
 <div class="stat-band">
   <div class="sband-g">
     <div class="sc2"><div class="sc2-val">AEPS</div><div class="sc2-lbl">Biometric banking — CW, CD, Mini Statement, Balance Enquiry</div></div>
@@ -467,7 +460,6 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
   </div>
 </div>
 
-<!-- MARQUEE -->
 <div class="marquee-wrap">
   <div class="marquee">
     <div class="mitem"><span>&#128070;</span> Biometric Banking</div>
@@ -485,7 +477,6 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
     <div class="mitem"><span>&#127946;</span> Insurance Aggregator</div>
     <div class="mitem"><span>&#128272;</span> AES Encryption</div>
     <div class="mitem"><span>&#9887;&#65039;</span> Circuit Breakers</div>
-    <!-- duplicate for seamless loop -->
     <div class="mitem"><span>&#128070;</span> Biometric Banking</div>
     <div class="mitem"><span>&#128178;</span> Primary DMT Gateway</div>
     <div class="mitem"><span>&#128179;</span> Secondary DMT Gateway</div>
@@ -504,7 +495,6 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
   </div>
 </div>
 
-<!-- SERVICES ECOSYSTEM -->
 <div class="wrap">
 <section class="section" id="services">
   <div class="stag">Service Ecosystem</div>
@@ -513,7 +503,6 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
 
   <div class="svc-grid">
 
-    <!-- AEPS -->
     <div class="svc" style="border-top:3px solid #6366f1">
       <div class="svc-header">
         <div class="svc-icon" style="background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.25);">&#128070;</div>
@@ -521,32 +510,17 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
       </div>
       <h3>AEPS — Biometric Banking</h3>
       <p>Full Aadhaar Enabled Payment System via a biometric banking gateway — Cash Withdrawal, Cash Deposit, Mini Statement, Balance Enquiry. Multi-phase merchant onboarding (KYC form, document upload, Bio-KYC, bank eKYC), daily two-factor biometric authentication, dual wallet engine (debit for deposits, credit for withdrawals), 3-tier commission engine with SHA256 audit checksums, haversine geo-validation, 3-way reconciliation, and full government kiosk portal integration.</p>
-      <div class="svc-pills">
-        <span class="pill">ProcessBiometricTransaction()</span>
-        <span class="pill">ValidateBiometric()</span>
-        <span class="pill">CalculateAepsCommission()</span>
-        <span class="pill">ReconcileTransaction()</span>
-        <span class="pill">HandleGovPortalSession()</span>
-      </div>
     </div>
 
-    <!-- MATM -->
     <div class="svc" style="border-top:3px solid #14b8a6">
       <div class="svc-header">
         <div class="svc-icon" style="background:rgba(20,184,166,.12);border:1px solid rgba(20,184,166,.25);">&#127975;</div>
         <div class="svc-badges"><span class="badge b-teal">Micro ATM</span></div>
       </div>
       <h3>MATM — Micro ATM</h3>
-      <p>Micro ATM biometric cash withdrawal via a regulated micro ATM provider — merchant onboarding with live registration tracking, biometric capture and XML PID processing, daily two-factor authentication, multi-step onboarding status progression (registered → bio-KYC → active), slab-based commission distribution, WhatsApp receipt notifications, and dual onboarding paths including an alternate banking partner referral flow with registration fee split.</p>
-      <div class="svc-pills">
-        <span class="pill">InitiateMicroAtmWithdrawal()</span>
-        <span class="pill">ProcessBiometricPid()</span>
-        <span class="pill">TrackOnboardingStatus()</span>
-        <span class="pill">DistributeCommission()</span>
-      </div>
+      <p>Micro ATM biometric cash withdrawal via a regulated micro ATM provider — merchant onboarding with live registration tracking, biometric capture and XML PID processing, daily two-factor authentication, multi-step onboarding status progression (registered → bio-KYC → active), slab-based commission distribution, WhatsApp receipt notifications, and dual onboarding paths including an alternate banking partner referral flow.</p>
     </div>
 
-    <!-- ISU DMT -->
     <div class="svc" style="border-top:3px solid #38bdf8">
       <div class="svc-header">
         <div class="svc-icon" style="background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.25);">&#128179;</div>
@@ -554,15 +528,8 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
       </div>
       <h3>DMT — Domestic Money Transfer (Standard)</h3>
       <p>Domestic money transfer via an IMPS-based lite transfer provider — remitter registration with Aadhaar/OTP verification, beneficiary management with bank account verification, multi-status transaction lifecycle (pending → processing → success/failed/reversed), configurable per-remitter transfer limits, debit wallet deduction with atomic commission distribution, full transaction receipt with UTR, and server-side DataTables MIS.</p>
-      <div class="svc-pills">
-        <span class="pill">RegisterRemitter()</span>
-        <span class="pill">VerifyBankAccount()</span>
-        <span class="pill">InitiateImpsTransfer()</span>
-        <span class="pill">ProcessRefund()</span>
-      </div>
     </div>
 
-    <!-- PSP DMT -->
     <div class="svc" style="border-top:3px solid #3b82f6">
       <div class="svc-header">
         <div class="svc-icon" style="background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.25);">&#128178;</div>
@@ -570,15 +537,8 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
       </div>
       <h3>DMT — Domestic Money Transfer (Alternate)</h3>
       <p>Domestic money transfer via an alternate DMT gateway — JWT-authenticated API with AES payload encryption, remitter registration with mobile OTP, bank account lookup and verification, IMPS/NEFT transfer initiation, real-time status webhooks, full commission engine, transaction export, and receipt generation.</p>
-      <div class="svc-pills">
-        <span class="pill">AuthenticateGatewayRequest()</span>
-        <span class="pill">EncryptTransferPayload()</span>
-        <span class="pill">InitiateTransfer()</span>
-        <span class="pill">HandleStatusWebhook()</span>
-      </div>
     </div>
 
-    <!-- Payout -->
     <div class="svc" style="border-top:3px solid #f59e0b">
       <div class="svc-header">
         <div class="svc-icon" style="background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);">&#128184;</div>
@@ -586,47 +546,26 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
       </div>
       <h3>Payout — B2B Fund Transfer</h3>
       <p>B2B payout to beneficiary bank accounts via a primary bank gateway and a secondary payout provider — both integrated as fallback options. Payout initiation with debit wallet deduction, webhook-based status updates from payment providers, automatic status reconciliation, full transaction log, and admin approval workflow with maker-checker controls.</p>
-      <div class="svc-pills">
-        <span class="pill">InitiatePayout()</span>
-        <span class="pill">HandlePayoutWebhook()</span>
-        <span class="pill">ReconcilePayoutStatus()</span>
-        <span class="pill">ApprovePayoutRequest()</span>
-      </div>
     </div>
 
-    <!-- BBPS -->
     <div class="svc" style="border-top:3px solid #10b981">
       <div class="svc-header">
         <div class="svc-icon" style="background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.25);">&#128241;</div>
         <div class="svc-badges"><span class="badge b-green">Primary Gateway</span><span class="badge b-teal">Secondary Gateway</span></div>
       </div>
       <h3>BBPS — Bharat Bill Payment System</h3>
-      <p>Bill payment for electricity, gas, water, broadband, DTH, insurance, and more via <strong>Axis Bank BBPS</strong> and <strong>IDBI Bank BBPS</strong> — dual-gateway setup with operator lookup, customer info fetch, bill fetch, payment initiation, reference number storage, commission distribution, and full DataTables MIS with date-range filters and export. Axis Bank integration built in direct collaboration with their technical team.</p>
-      <div class="svc-pills">
-        <span class="pill">FetchBillDetails()</span>
-        <span class="pill">InitiateBillPayment()</span>
-        <span class="pill">DistributeCommission()</span>
-        <span class="pill">GenerateBillReport()</span>
-      </div>
+      <p>Bill payment for electricity, gas, water, broadband, DTH, insurance, and more via <strong>Axis Bank BBPS</strong> and <strong>a second bank</strong> — dual-gateway setup with operator lookup, customer info fetch, bill fetch, payment initiation, reference number storage, commission distribution, and full DataTables MIS with date-range filters and export. Axis Bank integration built in direct collaboration with their technical team.</p>
     </div>
 
-    <!-- Recharge -->
     <div class="svc" style="border-top:3px solid #8b5cf6">
       <div class="svc-header">
         <div class="svc-icon" style="background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.25);">&#128244;</div>
         <div class="svc-badges"><span class="badge b-violet">Mobile + DTH</span></div>
       </div>
       <h3>Recharge — Mobile &amp; DTH</h3>
-      <p>Prepaid mobile and DTH recharge via a recharge aggregator — operator detection from number, plan fetch with validity and data details, recharge initiation, real-time status, commission slab matching, wallet deduction, WhatsApp success notification, and operator-wise MIS reports.</p>
-      <div class="svc-pills">
-        <span class="pill">DetectOperator()</span>
-        <span class="pill">FetchRechargePlans()</span>
-        <span class="pill">ProcessRecharge()</span>
-        <span class="pill">SendWhatsAppReceipt()</span>
-      </div>
+      <p>Prepaid mobile and DTH recharge via a recharge aggregator — operator detection from number, plan fetch with validity and data details, recharge initiation, real-time status, commission, wallet deduction, WhatsApp success notification, and operator-wise MIS reports.</p>
     </div>
 
-    <!-- PAN Card -->
     <div class="svc" style="border-top:3px solid #f97316">
       <div class="svc-header">
         <div class="svc-icon" style="background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.25);">&#128196;</div>
@@ -634,15 +573,8 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
       </div>
       <h3>PAN Card — National Identity Document Booking</h3>
       <p>PAN card application booking via the national document authority — customer detail form with Aadhaar and document upload, application type selection (new/correction/reprint), fee deduction from debit wallet, API submission, application number tracking, WhatsApp acknowledgment, negative registry check, and full booking report with Excel export.</p>
-      <div class="svc-pills">
-        <span class="pill">SubmitDocumentApplication()</span>
-        <span class="pill">UploadKycDocuments()</span>
-        <span class="pill">CheckNegativeRegistry()</span>
-        <span class="pill">TrackApplicationStatus()</span>
-      </div>
     </div>
 
-    <!-- ITR Filing -->
     <div class="svc" style="border-top:3px solid #06b6d4">
       <div class="svc-header">
         <div class="svc-icon" style="background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.25);">&#129679;</div>
@@ -650,15 +582,8 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
       </div>
       <h3>ITR Filing — Income Tax Returns</h3>
       <p>Income tax return filing via a tax filing partner — agent-assisted ITR filing with assessment year selection, business turnover category, commission rate lookup, wallet deduction, API submission, acknowledgment number capture, commission distribution, and dedicated MIS report.</p>
-      <div class="svc-pills">
-        <span class="pill">InitiateItrFiling()</span>
-        <span class="pill">LookupCommissionRate()</span>
-        <span class="pill">SubmitFilingRequest()</span>
-        <span class="pill">CaptureAcknowledgment()</span>
-      </div>
     </div>
 
-    <!-- Railway Ticket -->
     <div class="svc" style="border-top:3px solid #ef4444">
       <div class="svc-header">
         <div class="svc-icon" style="background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.25);">&#128640;</div>
@@ -666,15 +591,8 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
       </div>
       <h3>Railway Ticket Booking</h3>
       <p>Railway ticket booking via the national railway booking platform — train search with source/destination/date, passenger detail form with Aadhaar verification, seat availability check, PNR generation, ticket confirmation, wallet deduction with commission, PDF ticket generation, and booking history MIS.</p>
-      <div class="svc-pills">
-        <span class="pill">SearchTrains()</span>
-        <span class="pill">BookRailwayTicket()</span>
-        <span class="pill">GeneratePnr()</span>
-        <span class="pill">GenerateTicketPdf()</span>
-      </div>
     </div>
 
-    <!-- Bus Ticket -->
     <div class="svc" style="border-top:3px solid #f43f5e">
       <div class="svc-header">
         <div class="svc-icon" style="background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.25);">&#128652;</div>
@@ -682,15 +600,8 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
       </div>
       <h3>Bus Ticket Booking</h3>
       <p>Bus ticket booking via a bus ticketing aggregator — route search, seat map rendering, passenger info form, ticket booking, seat blocking, payment deduction, ticket confirmation with PNR, cancellation workflow, and booking report. Commission linked to ticket amount with standard hierarchy distribution model.</p>
-      <div class="svc-pills">
-        <span class="pill">SearchBusRoutes()</span>
-        <span class="pill">BlockSeat()</span>
-        <span class="pill">ConfirmBooking()</span>
-        <span class="pill">ProcessCancellation()</span>
-      </div>
     </div>
 
-    <!-- Insurance -->
     <div class="svc" style="border-top:3px solid #22c55e">
       <div class="svc-header">
         <div class="svc-icon" style="background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.25);">&#127946;</div>
@@ -698,15 +609,8 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
       </div>
       <h3>Insurance — Policy Booking</h3>
       <p>Insurance product booking via an insurance aggregator — policy type selection, customer detail collection, premium calculation, policy purchase with wallet deduction, policy document download link, renewal tracking, and agent commission. Both health and general insurance flows supported.</p>
-      <div class="svc-pills">
-        <span class="pill">CalculatePremium()</span>
-        <span class="pill">PurchasePolicy()</span>
-        <span class="pill">GeneratePolicyDocument()</span>
-        <span class="pill">TrackRenewal()</span>
-      </div>
     </div>
 
-    <!-- Electronic Toll -->
     <div class="svc" style="border-top:3px solid #fbbf24">
       <div class="svc-header">
         <div class="svc-icon" style="background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.25);">&#128293;</div>
@@ -714,15 +618,8 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
       </div>
       <h3>Electronic Toll Tag — Issuance &amp; Recharge</h3>
       <p>Electronic toll tag issuance and recharge — vehicle registration lookup, tag issuance with KYC, security deposit and activation fee collection from debit wallet, tag delivery tracking, recharge flow, and agent commission distribution.</p>
-      <div class="svc-pills">
-        <span class="pill">IssueElectronicTollTag()</span>
-        <span class="pill">RechargeTag()</span>
-        <span class="pill">TrackDelivery()</span>
-        <span class="pill">DistributeCommission()</span>
-      </div>
     </div>
 
-    <!-- Postal Banking DMT -->
     <div class="svc" style="border-top:3px solid #a78bfa">
       <div class="svc-header">
         <div class="svc-icon" style="background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.25);">&#127970;</div>
@@ -730,18 +627,12 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
       </div>
       <h3>Postal Banking DMT — Additional Transfer Channel</h3>
       <p>Domestic money transfer via a postal banking partner — customer KYC, account lookup, money transfer with receipt reference, encrypted API communication, transaction status tracking, and MIS integration.</p>
-      <div class="svc-pills">
-        <span class="pill">LookupPostalAccount()</span>
-        <span class="pill">InitiateEncryptedTransfer()</span>
-        <span class="pill">TrackTransferStatus()</span>
-      </div>
     </div>
 
   </div>
 </section>
 </div>
 
-<!-- QUOTE STRIP -->
 <div class="strip">
   <div class="sq">
     "Designed, architected, and built every layer — from the <span class="gg">biometric fingerprint pipeline</span>
@@ -751,7 +642,6 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
   </div>
 </div>
 
-<!-- WALLET ENGINE -->
 <div class="wrap">
 <section class="section" id="wallets">
   <div class="stag">Wallet Engine</div>
@@ -770,7 +660,6 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
         <li>Government kiosk portal users are restricted from topping up — they operate exclusively on the credit wallet</li>
         <li>Admin can manually credit or debit agent wallets from the dashboard</li>
       </ul>
-      <div class="wcard-note">&#128736;&#65039; <strong>Architecture:</strong> Single service class entry point — <code class="ic">ProcessDebitTransaction()</code> — used by all debit-wallet services to guarantee consistent balance handling</div>
     </div>
     <div class="wcard credit">
       <h3><span style="color:var(--green);">&#9685;</span> Credit Wallet</h3>
@@ -778,61 +667,16 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
         <li>Commission credit balance — automatically populated from commission distributions on successful transactions</li>
         <li>Used for: AEPS Cash Withdrawal, AEPS Mini Statement, AEPS Balance Enquiry, Micro ATM withdrawal</li>
         <li>Government kiosk portal operators use credit wallet exclusively</li>
-        <li>Balance tracked in a dedicated ledger table with a running balance column per record</li>
-        <li>A configurable flag controls whether balance is physically transferred or only recorded (for settlement-style flows)</li>
         <li>Custom exceptions for insufficient balance and invalid wallet operation scenarios</li>
-        <li>Balance readable at any point via a dedicated repository query</li>
       </ul>
-      <div class="wcard-note">&#128736;&#65039; <strong>Architecture:</strong> Single service class entry point — <code class="ic">ProcessCreditTransaction()</code> — handles commission distribution inline with multiple injected repositories for atomicity</div>
     </div>
   </div>
 
-  <!-- Pseudocode block -->
-  <div class="cw">
-    <div class="cwbar"><div class="cwd r"></div><div class="cwd y"></div><div class="cwd g"></div><span class="cwf">CommissionDistributionService — pseudocode: hierarchy-aware commission distribution with payment plan override</span></div>
-    <div class="cwb"><pre>
-<span class="cm">// After a successful wallet transaction, calculate and persist commission splits</span>
-<span class="cm">// across all hierarchy tiers. Custom payment plan rates override slab defaults</span>
-<span class="cm">// when the agent is enrolled in one.</span>
-
-<span class="kw">FUNCTION</span> <span class="fn">DistributeCommission</span>(<span class="va">orderDetails</span>, <span class="va">walletTransaction</span>, <span class="va">currentUser</span>):
-
-    <span class="va">commissionRecord</span> = <span class="cl">CommissionDistributionRepository</span>.<span class="fn">Create</span>({
-        <span class="st">wallet_type</span>:       <span class="va">transactionDirection</span>,
-        <span class="st">transaction_id</span>:    <span class="va">walletTransaction</span>.id,
-        <span class="st">total_amount</span>:      <span class="va">orderDetails</span>.amount,
-        <span class="st">total_commission</span>:  <span class="va">orderDetails</span>.commissionData.totalAmount,
-        <span class="st">payable_amount</span>:    <span class="va">orderDetails</span>.totalPayable,
-
-        <span class="cm">// Platform tier</span>
-        <span class="st">platform_comm_%</span>:   <span class="va">orderDetails</span>.commissionData.platformPercent,
-        <span class="st">platform_comm_$</span>:   <span class="va">orderDetails</span>.commissionData.platformAmount,
-
-        <span class="cm">// Tier-2 distributor (Super Manager)</span>
-        <span class="st">tier2_comm_%</span>:      <span class="va">orderDetails</span>.commissionData.tier2Percent,
-        <span class="st">tier2_comm_$</span>:      <span class="va">orderDetails</span>.commissionData.tier2Amount,
-
-        <span class="cm">// Tier-1 distributor (Regional Manager)</span>
-        <span class="st">tier1_comm_%</span>:      <span class="va">orderDetails</span>.commissionData.tier1Percent,
-        <span class="st">tier1_comm_$</span>:      <span class="va">orderDetails</span>.commissionData.tier1Amount,
-
-        <span class="cm">// Agent</span>
-        <span class="st">agent_comm_%</span>:      <span class="va">orderDetails</span>.commissionData.agentPercent,
-        <span class="st">agent_comm_$</span>:      <span class="va">orderDetails</span>.commissionData.agentAmount,
-    })
-
-    <span class="cm">// If agent is enrolled in a custom payment plan,</span>
-    <span class="cm">// record plan usage alongside the commission record.</span>
-    <span class="va">activePlan</span> = <span class="cl">PaymentPlanRepository</span>.<span class="fn">GetActivePlan</span>(<span class="va">currentUser</span>.id)
-    <span class="kw">IF</span> <span class="va">activePlan</span> <span class="kw">EXISTS</span>:
-        <span class="cl">PaymentPlanTransactionRepository</span>.<span class="fn">RecordUsage</span>(<span class="va">activePlan</span>, <span class="va">walletTransaction</span>)</pre></div>
-  </div>
 </section>
 </div>
 
 <div class="divider"></div>
 
-<!-- COMMISSION ENGINE -->
 <div style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:88px 24px;" id="commissions">
   <div class="wrap">
     <div class="stag">Commission Architecture</div>
@@ -843,21 +687,18 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
       <div class="comm-left">
         <div class="comm-box">
           <h4>&#128200; Commission Hierarchy</h4>
-          <div class="tier-row"><div class="tier-num">PLT</div><div class="tier-info"><h5>Platform</h5><p>Platform margin after all distributions — configurable as percentage or flat amount per service</p></div></div>
-          <div class="tier-row"><div class="tier-num">SM</div><div class="tier-info"><h5>Super Manager (Tier-2)</h5><p>Top distributor in agent chain — earns override commission on every transaction below</p></div></div>
-          <div class="tier-row"><div class="tier-num">RM</div><div class="tier-info"><h5>Regional Manager (Tier-1)</h5><p>Mid-level distributor — configurable commission on agent transactions</p></div></div>
-          <div class="tier-row"><div class="tier-num">AG</div><div class="tier-info"><h5>Agent</h5><p>Transaction-initiating user — earns base commission on every successful transaction</p></div></div>
+          <div class="tier-row"><div class="tier-num">PLT</div><div class="tier-info"><h5>Platform</h5><p>Configured separately for each service</p></div></div>
+          <div class="tier-row"><div class="tier-num">SM</div><div class="tier-info"><h5>Super Manager (Tier-2)</h5><p>Top distributor in the agent chain</p></div></div>
+          <div class="tier-row"><div class="tier-num">RM</div><div class="tier-info"><h5>Regional Manager (Tier-1)</h5><p>Mid-level distributor</p></div></div>
+          <div class="tier-row"><div class="tier-num">AG</div><div class="tier-info"><h5>Agent</h5><p>The person who makes the transaction</p></div></div>
         </div>
 
         <div class="comm-box">
           <h4>&#128302; How Commission is Calculated</h4>
           <ul>
-            <li>Service + transaction type → slab lookup by amount range matching the transaction value</li>
+          <li>Rates are looked up for each service and transaction</li>
             <li>Agent hierarchy traversed to determine which tiers (SM/RM) are present in the chain</li>
-            <li>Correct commission model selected based on hierarchy depth: Super Distributor → Distributor → Base</li>
-            <li>All percentage and amount splits stored in a per-transaction commission distribution record</li>
             <li>Biometric transaction commissions include SHA256 input + output + combined checksums per calculation for tamper-evident auditing</li>
-            <li>Government kiosk portal users: dedicated commission override path with service-specific rates</li>
             <li>Custom payment plan: if agent is enrolled in a plan, plan-tier rates override standard slabs</li>
           </ul>
         </div>
@@ -868,22 +709,7 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
           <h4>&#9881;&#65039; Admin Commission Controls</h4>
           <ul>
             <li>Commission configuration panel — set base slabs per service per transaction type</li>
-            <li>Distributor override: Regional Manager can set custom agent-level rates</li>
-            <li>Super Manager can adjust commission across the distributor sub-tree</li>
             <li>Commission logs visible in MIS with per-transaction breakdown</li>
-            <li>Service-specific rules applied per transaction type (e.g., zero commission on balance enquiry)</li>
-          </ul>
-        </div>
-        <div class="comm-box">
-          <h4>&#128196; Commission Data Models</h4>
-          <ul>
-            <li>Base slab configuration — per service, per transaction type</li>
-            <li>Biometric banking base slabs — dedicated model</li>
-            <li>Regional Manager (Tier-1) slab overrides</li>
-            <li>Super Manager + Regional Manager (Tier-2) slab configuration</li>
-            <li>Per-transaction commission distribution record (all splits stored)</li>
-            <li>Custom payment plan configuration model</li>
-            <li>Payment plan usage tracking model</li>
           </ul>
         </div>
         <div class="comm-box">
@@ -892,7 +718,6 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
             <li>Dedicated trait resolves the full Agent → RM → SM chain for any given user</li>
             <li>Redis-cached per user and chain — invalidated on user tree changes</li>
             <li>Prevents redundant database traversal on every transaction request</li>
-            <li>Admin can impersonate any chain node for reporting and auditing</li>
           </ul>
         </div>
       </div>
@@ -900,7 +725,6 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
   </div>
 </div>
 
-<!-- PAYOUT -->
 <div class="wrap">
 <section class="section" id="payouts">
   <div class="stag">Payout System</div>
@@ -913,12 +737,6 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
       <div>
         <h4>Axis Bank Payout</h4>
         <p>Fund transfer via Axis Bank's corporate API — integrated directly with the Axis Bank technical team. Initiates IMPS/NEFT/RTGS based on amount threshold. Payout request logged with pending status. Wallet deducted atomically at initiation. Status resolved via a signed Axis Bank callback webhook. Success triggers admin notification and WhatsApp receipt.</p>
-        <div class="lpills">
-          <span class="pill">InitiatePayout()</span>
-          <span class="pill">DeductWalletAtomically()</span>
-          <span class="pill">HandlePayoutCallback()</span>
-          <span class="pill">ManageBeneficiaryAccounts()</span>
-        </div>
       </div>
     </div>
     <div class="layer">
@@ -926,24 +744,13 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
       <div>
         <h4>Secondary Payout Gateway</h4>
         <p>Alternative payout gateway using the same debit wallet deduction pattern and payout record model. Webhook receives status update and updates records accordingly. Provides fallback when the primary gateway is unavailable or at limit.</p>
-        <div class="lpills">
-          <span class="pill">InitiateAlternatePayout()</span>
-          <span class="pill">HandleAlternatePayoutCallback()</span>
-          <span class="pill">SyncPayoutStatus()</span>
-        </div>
       </div>
     </div>
     <div class="layer">
       <div class="lnum">&#128712;</div>
       <div>
         <h4>Webhook Infrastructure</h4>
-        <p>A dedicated API route file handles all third-party callbacks — payment gateway credit notifications, virtual account credit notifications, and payout status webhooks. Each webhook route is CSRF-exempt but validated by provider-specific signature checks before any state mutation occurs.</p>
-        <div class="lpills">
-          <span class="pill">ValidateWebhookSignature()</span>
-          <span class="pill">HandlePaymentGatewayCallback()</span>
-          <span class="pill">HandleVirtualAccountCredit()</span>
-          <span class="pill">UpdatePayoutStatus()</span>
-        </div>
+        <p>One dedicated place handles all third-party callbacks — payment gateway credit notifications, virtual account credit notifications, and payout status webhooks. Each webhook passes provider-specific signature checks before any state mutation occurs.</p>
       </div>
     </div>
   </div>
@@ -952,7 +759,6 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
 
 <div class="divider"></div>
 
-<!-- GOV PORTAL -->
 <div style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:88px 24px;" id="emitra">
   <div class="wrap">
     <div class="stag">Government Portal Integration</div>
@@ -963,7 +769,7 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
       <div class="mis-card" style="border-top:3px solid var(--violet);">
         <h4><span>&#128272;</span> AES-Encrypted SSO Redirect</h4>
         <ul>
-          <li>Government portal redirects with an AES-CBC encrypted payload</li>
+          <li>Operators arrive through an encrypted redirect</li>
           <li>Decrypted server-side — no plaintext credentials transmitted via URL or query string</li>
           <li>SSO token verified against the government's SSO endpoint before any session is established</li>
           <li>Kiosk operator details fetched and stored in a short-lived session</li>
@@ -981,9 +787,8 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
       <div class="mis-card" style="border-top:3px solid var(--gold);">
         <h4><span>&#128203;</span> Integrity Checksums &amp; Request Signing</h4>
         <ul>
-          <li>Government B2B and verification requests include MD5 checksums over credential arrays</li>
-          <li>Consumer keys generated with cryptographic randomness for request uniqueness</li>
-          <li>Timestamps with millisecond precision to prevent replay attacks</li>
+          <li>Government requests are signed so tampering can be detected</li>
+          <li>Replayed requests are rejected</li>
           <li>Full request and response audit log per government API call</li>
         </ul>
       </div>
@@ -992,33 +797,13 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
         <ul>
           <li>Background queue job for batch reconciliation of eMitra transactions</li>
           <li>Verification service compares MaddoxPay-side status against eMitra-side status for pending/failed records</li>
-          <li>Force-cancel workflow with optional eMitra API bypass for irrecoverable states</li>
           <li>Full eMitra MIS report with date-range DataTables</li>
-        </ul>
-      </div>
-      <div class="mis-card" style="border-top:3px solid var(--green);">
-        <h4><span>&#128101;</span> Dual User Mode from One Controller</h4>
-        <ul>
-          <li>A single boolean flag on the user record branches all wallet, commission, and API logic throughout the request lifecycle</li>
-          <li>Session guard: transaction type restricted to the active eMitra service mapping at runtime</li>
-          <li>eMitra service ID re-resolved dynamically when offered under alternate session context</li>
-          <li>Graceful fallback: base service cloned with eMitra service ID override when no specific record exists</li>
-        </ul>
-      </div>
-      <div class="mis-card" style="border-top:3px solid var(--orange);">
-        <h4><span>&#128450;</span> Data Architecture</h4>
-        <ul>
-          <li>Per-transaction eMitra settlement record — linked via polymorphic relation</li>
-          <li>Incoming eMitra redirect session records for audit trail</li>
-          <li>Service ID mapping table — maps eMitra service IDs to MaddoxPay service IDs</li>
-          <li>Polymorphic association between wallet transaction and eMitra-specific record</li>
         </ul>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ARCHITECTURE -->
 <div class="wrap">
 <section class="section" id="architecture">
   <div class="stag">System Architecture</div>
@@ -1030,26 +815,14 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
       <div class="lnum">1</div>
       <div>
         <h4>Route Layer — Web + API</h4>
-        <p>Separate route files per concern: agent service routes, webhook API routes, and auth/dashboard routes. Middleware groups enforce authentication, service subscription, and account status. CSRF-exempt webhook routes are validated by provider-specific signature checks instead.</p>
-        <div class="lpills">
-          <span class="pill">ServiceRoutes (web)</span>
-          <span class="pill">WebhookRoutes (api)</span>
-          <span class="pill">AuthMiddleware</span>
-          <span class="pill">ServiceSubscriptionMiddleware</span>
-        </div>
+        <p>Separate route files per concern: agent service routes, webhook API routes, and auth/dashboard routes. Middleware groups enforce authentication, service subscription, and account status. Webhooks pass provider-specific signature checks instead.</p>
       </div>
     </div>
     <div class="layer">
       <div class="lnum">2</div>
       <div>
         <h4>Controller Layer — Thin, Dependency-Injected</h4>
-        <p>Controllers are dependency-injected via constructor. No Eloquent queries inside controllers — all data access delegated to repositories. Controllers orchestrate: validate request → call service → commit or rollback → return view/JSON. The most complex controller (AEPS biometric banking) has 20+ injected dependencies covering gateways, wallet services, commission services, repositories, and notification services.</p>
-        <div class="lpills">
-          <span class="pill">BaseController (injectable)</span>
-          <span class="pill">ServiceBaseController</span>
-          <span class="pill">Route middleware groups</span>
-          <span class="pill">Form Request validation</span>
-        </div>
+        <p>Controllers are dependency-injected via constructor. No Eloquent queries inside controllers — all data access delegated to repositories. Controllers orchestrate: validate request → call service → commit or rollback → return view/JSON.</p>
       </div>
     </div>
     <div class="layer">
@@ -1057,16 +830,6 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
       <div>
         <h4>Service Layer — Business Logic &amp; Third-Party Clients</h4>
         <p>All business logic lives in dedicated service classes. Gateway clients encapsulate all HTTP communication, authentication, and response parsing for each external provider. Wallet services are the sole entry points for wallet operations. Commission services apply slab resolution and hierarchy detection.</p>
-        <div class="lpills">
-          <span class="pill">BiometricBankingService</span>
-          <span class="pill">GovernmentPortalApiService</span>
-          <span class="pill">DebitWalletService</span>
-          <span class="pill">CreditWalletService</span>
-          <span class="pill">GovPortalTransactionService</span>
-          <span class="pill">CommissionCalculationService</span>
-          <span class="pill">PayoutGatewayService</span>
-          <span class="pill">RechargeAggregatorService</span>
-        </div>
       </div>
     </div>
     <div class="layer">
@@ -1074,47 +837,20 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
       <div>
         <h4>Repository Layer — All DB Access Behind Interfaces</h4>
         <p>Every model access is behind a repository interface registered in the service container. Repositories are injected into controllers and services — enabling easy swapping of implementations and clean unit-testability. Includes repositories for wallets, transactions, commission distributions, users, services, DMT remitters/beneficiaries, biometric records, government portal services, and more (30+ total).</p>
-        <div class="lpills">
-          <span class="pill">WalletRepositoryInterface</span>
-          <span class="pill">TransactionRepositoryInterface</span>
-          <span class="pill">CreditWalletTransactionRepository</span>
-          <span class="pill">CommissionDistributionRepository</span>
-          <span class="pill">BiometricTransactionRepository</span>
-          <span class="pill">GovPortalServiceRepository</span>
-          <span class="pill">PayoutTransactionRepository</span>
-          <span class="pill">UserRepositoryInterface</span>
-        </div>
       </div>
     </div>
     <div class="layer">
       <div class="lnum">5</div>
       <div>
         <h4>Database Layer — Relational + Extensible Schema</h4>
-        <p>MySQL with a central transactions ledger table and a transaction metadata table — service-specific transaction details stored in dedicated tables per service type (biometric banking, domestic money transfer, micro ATM, government portal, document applications, etc.). The transaction model exposes typed relations to each service-specific table for unified querying in MIS reports.</p>
-        <div class="lpills">
-          <span class="pill">transactions (central ledger)</span>
-          <span class="pill">transaction_metadata</span>
-          <span class="pill">credit_wallet_ledger</span>
-          <span class="pill">commission_distributions</span>
-          <span class="pill">biometric_transactions</span>
-          <span class="pill">gov_portal_transactions</span>
-          <span class="pill">payout_transfers</span>
-          <span class="pill">document_applications</span>
-        </div>
+        <p>MySQL with a central transactions ledger table — service-specific transaction details stored in dedicated tables per service type (biometric banking, domestic money transfer, micro ATM, government portal, document applications, etc.). The transaction model exposes typed relations to each service-specific table for unified querying in MIS reports.</p>
       </div>
     </div>
     <div class="layer">
       <div class="lnum">6</div>
       <div>
         <h4>Queue + Jobs + Cache</h4>
-        <p>Background jobs handle export generation, government portal reconciliation, and notification delivery. Redis caches user hierarchy chains (per user + chain combination, invalidated on user tree changes via a version bump mechanism). Activity logging captures all third-party API request/response pairs for audit and debugging.</p>
-        <div class="lpills">
-          <span class="pill">GenerateExportJob</span>
-          <span class="pill">ReconcileGovPortalTransactionsJob</span>
-          <span class="pill">Redis (hierarchy cache)</span>
-          <span class="pill">ApiActivityLogService</span>
-          <span class="pill">HierarchyVersionBump()</span>
-        </div>
+        <p>Background jobs handle export generation, government portal reconciliation, and notification delivery. Redis caches user hierarchy chains. Activity logging captures all third-party API request/response pairs for audit and debugging.</p>
       </div>
     </div>
   </div>
@@ -1123,7 +859,6 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
 
 <div class="divider"></div>
 
-<!-- ADMIN / MIS -->
 <div style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:88px 24px;" id="admin">
   <div class="wrap">
     <div class="stag">Admin Panel &amp; MIS Reporting</div>
@@ -1155,7 +890,6 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
         <h4><span>&#9881;&#65039;</span> Commission Management</h4>
         <ul>
           <li>Admin sets base slabs per service and transaction type</li>
-          <li>Regional Manager / Super Manager can override agent-level commission rates</li>
           <li>Biometric commission log export — full input/output/checksum audit trail</li>
           <li>Commission breakdown visible per transaction in MIS</li>
           <li>Payment plan management — custom per-agent commission override plans</li>
@@ -1185,53 +919,46 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
         <h4><span>&#127968;</span> eMitra Admin</h4>
         <ul>
           <li>Admin view of all eMitra kiosk sessions and transactions</li>
-          <li>Force-cancel eMitra transactions with optional eMitra API bypass</li>
           <li>Manual reconciliation trigger for batch re-verification of pending eMitra records</li>
-          <li>eMitra service ID mapping management (eMitra service ID ↔ MaddoxPay service ID)</li>
           <li>Kiosk request history with SSO session and authentication audit trail</li>
         </ul>
       </div>
     </div>
 
-    <!-- Contribution table -->
     <div style="margin-top:44px;">
       <div class="stag" style="margin-bottom:18px;">My Direct Contribution — Feature Coverage</div>
       <div class="ctable-wrap">
         <div class="ctrow head">
           <div class="ctcell">Feature / Module</div>
           <div class="ctcell">What I Built</div>
-          <div class="ctcell">Scope</div>
+          
         </div>
-        <div class="ctrow"><div class="ctcell bold">AEPS Biometric Banking</div><div class="ctcell">Full end-to-end: onboarding, Bio-KYC, 2FA, 4 transaction types, dual wallet, dual user mode, 3-tier commission + SHA256 audit, government portal integration, circuit breakers, 3-way reconciliation, centralized response handling</div><div class="ctcell">BiometricBankingController + CommissionService</div></div>
-        <div class="ctrow"><div class="ctcell bold">MATM Micro ATM</div><div class="ctcell">Full micro ATM provider integration: onboarding, Bio-KYC, 2FA, biometric withdrawal, alternate banking partner fallback path, commission engine, WhatsApp receipts</div><div class="ctcell">MicroAtmController + OnboardingService</div></div>
-        <div class="ctrow"><div class="ctcell bold">DMT (Standard)</div><div class="ctcell">IMPS-based transfer integration: remitter flow, beneficiary management, bank verify, IMPS transfer, refund handling, MIS</div><div class="ctcell">MoneyTransferController + RemitterRepository</div></div>
-        <div class="ctrow"><div class="ctcell bold">DMT (Alternate)</div><div class="ctcell">Alternate DMT gateway: JWT auth, AES payload, remitter OTP, bank verify, transfer, status webhook, commission, export</div><div class="ctcell">AlternateDmtController + GatewayService</div></div>
-        <div class="ctrow"><div class="ctcell bold">Dual Wallet Engine</div><div class="ctcell">DebitWalletService + CreditWalletService: atomic DB transactions, custom exceptions, balance gates, commission distribution inline, payment plan integration</div><div class="ctcell">DebitWalletService + CreditWalletService</div></div>
-        <div class="ctrow"><div class="ctcell bold">Commission Architecture</div><div class="ctcell">3-tier slab model, hierarchy detection, SHA256 audit, government portal override path, admin configuration panel, custom payment plans</div><div class="ctcell">CommissionCalculationService + SlabRepository</div></div>
-        <div class="ctrow"><div class="ctcell bold">eMitra Government Portal</div><div class="ctcell">AES SSO decryption, SSO verify, eMitra B2B transaction, verify endpoint, circuit breakers, MD5 checksums, reconciliation job, MIS</div><div class="ctcell">EmitraApiService + ReconciliationJob</div></div>
-        <div class="ctrow"><div class="ctcell bold">Payout (Primary + Fallback)</div><div class="ctcell">Both gateway integrations: debit wallet deduction, webhook handlers, status resolution, admin approval flow</div><div class="ctcell">PayoutController + WebhookHandler</div></div>
-        <div class="ctrow"><div class="ctcell bold">BBPS + Recharge</div><div class="ctcell">Dual-gateway BBPS, recharge aggregator — operator fetch, bill fetch, payment, wallet deduction, commission, MIS</div><div class="ctcell">BillPaymentController + RechargeService</div></div>
-        <div class="ctrow"><div class="ctcell bold">Document Application</div><div class="ctcell">Application booking, document upload, authority API submission, negative registry check, tracking, Excel report</div><div class="ctcell">DocumentBookingController + VerificationService</div></div>
-        <div class="ctrow"><div class="ctcell bold">Admin + MIS Suite</div><div class="ctcell">User management, service management, commission config, multi-service MIS reports, Excel exports, DataTables, chart dashboards</div><div class="ctcell">AdminSuite/ + MISReportingModule/</div></div>
-        <div class="ctrow"><div class="ctcell bold">Repository Pattern</div><div class="ctcell">Designed and implemented all repository interfaces + implementations — 30+ repositories, all registered in the service container</div><div class="ctcell">app/Repositories/ (30+ interfaces)</div></div>
-      </div>
-    </div>
-  </div>
+        <div class="ctrow"><div class="ctcell bold">AEPS Biometric Banking</div><div class="ctcell">Full end-to-end: onboarding, Bio-KYC, 2FA, 4 transaction types, dual wallet, dual user mode, 3-tier commission + SHA256 audit, government portal integration, circuit breakers, 3-way reconciliation, centralized response handling</div></div>
+        <div class="ctrow"><div class="ctcell bold">MATM Micro ATM</div><div class="ctcell">Full micro ATM provider integration: onboarding, Bio-KYC, 2FA, biometric withdrawal, alternate banking partner fallback path, commission engine, WhatsApp receipts</div></div>
+        <div class="ctrow"><div class="ctcell bold">DMT (Standard)</div><div class="ctcell">IMPS-based transfer integration: remitter flow, beneficiary management, bank verify, IMPS transfer, refund handling, MIS</div></div>
+        <div class="ctrow"><div class="ctcell bold">DMT (Alternate)</div><div class="ctcell">Alternate DMT gateway: JWT auth, AES payload, remitter OTP, bank verify, transfer, status webhook, commission, export</div></div>
+        <div class="ctrow"><div class="ctcell bold">Dual Wallet Engine</div><div class="ctcell">Debit and credit wallets: atomic DB transactions, custom exceptions, balance gates, commission distribution inline, payment plan integration</div></div>
+        <div class="ctrow"><div class="ctcell bold">Commission Architecture</div><div class="ctcell">3-tier slab model, hierarchy detection, SHA256 audit, admin configuration panel, custom payment plans</div></div>
+        <div class="ctrow"><div class="ctcell bold">eMitra Government Portal</div><div class="ctcell">AES SSO decryption, SSO verify, eMitra B2B transaction, verify endpoint, circuit breakers, signed requests, reconciliation job, MIS</div></div>
+        <div class="ctrow"><div class="ctcell bold">Payout (Primary + Fallback)</div><div class="ctcell">Both gateway integrations: debit wallet deduction, webhook handlers, status resolution, admin approval flow</div></div>
+        <div class="ctrow"><div class="ctcell bold">BBPS + Recharge</div><div class="ctcell">Dual-gateway BBPS, recharge aggregator — operator fetch, bill fetch, payment, wallet deduction, commission, MIS</div></div>
+        <div class="ctrow"><div class="ctcell bold">Document Application</div><div class="ctcell">Application booking, document upload, authority API submission, negative registry check, tracking, Excel report</div></div>
+        <div class="ctrow"><div class="ctcell bold">Admin + MIS Suite</div><div class="ctcell">User management, service management, commission config, multi-service MIS reports, Excel exports, DataTables, chart dashboards</div></div>
+        <div class="ctrow"><div class="ctcell bold">Repository Pattern</div><div class="ctcell">Designed and implemented all repository interfaces + implementations — 30+ repositories, all registered in the service container</div>
 </div>
 
-<!-- SECURITY -->
 <div class="wrap">
 <section class="section" id="security">
   <div class="stag">Security</div>
   <h2 class="stitle">Security-first at every layer</h2>
   <div class="sec-grid">
-    <div class="sc3"><span class="si">&#128272;</span><h4>AES-CBC Encryption</h4><p>Government portal redirect payloads encrypted with AES-CBC. Decrypted server-side — no plaintext credentials in URL or transit.</p></div>
+    <div class="sc3"><span class="si">&#128272;</span><h4>AES Encryption</h4><p>Government portal redirect payloads encrypted with AES. Decrypted server-side — no plaintext credentials in URL or transit.</p></div>
     <div class="sc3"><span class="si">&#128203;</span><h4>SSO Token Verification</h4><p>Every government portal session validates the SSO token against the government's endpoint before any session is established.</p></div>
     <div class="sc3"><span class="si">&#128070;</span><h4>Biometric PID Pipeline</h4><p>RD device returns encrypted XML PID block. Decrypted and parsed server-side — raw biometric data never stored or logged.</p></div>
-    <div class="sc3"><span class="si">&#128273;</span><h4>Server-Side Session Guards</h4><p>Government portal transaction types restricted server-side by active service mapping — frontend bypass via direct POST returns 403.</p></div>
+    <div class="sc3"><span class="si">&#128273;</span><h4>Server-Side Session Guards</h4><p>Government portal transaction types restricted server-side by active service mapping.</p></div>
     <div class="sc3"><span class="si">&#128450;</span><h4>Atomic Wallet Operations</h4><p>All wallet debits/credits inside a database transaction — balance check, wallet record, commission record all-or-nothing.</p></div>
     <div class="sc3"><span class="si">&#128260;</span><h4>SHA256 Commission Audit</h4><p>Input + output + combined SHA256 checksum on every commission calculation — tamper-evident audit log per transaction.</p></div>
-    <div class="sc3"><span class="si">&#9889;</span><h4>MD5 Request Checksums</h4><p>Government B2B and verification requests include MD5 checksums over credential payloads — payload tampering invalidates checksum.</p></div>
+    <div class="sc3"><span class="si">&#9889;</span><h4>Signed Requests</h4><p>Requests to government systems are signed, so tampering is detected.</p></div>
     <div class="sc3"><span class="si">&#9887;&#65039;</span><h4>Circuit Breakers</h4><p>Dedicated circuit breakers on government API endpoints. Opens on repeated failures — prevents transaction flows from hanging on API timeout.</p></div>
     <div class="sc3"><span class="si">&#128205;</span><h4>Geolocation Validation</h4><p>Biometric 2FA locks agent coordinates. Haversine distance check on every transaction flags impossible location jumps.</p></div>
     <div class="sc3"><span class="si">&#128275;</span><h4>Role-Based Access Control</h4><p>All admin/manager/user routes gated via Cartalyst Sentinel. Each role has distinct permission sets enforced at route and controller level.</p></div>
@@ -1243,7 +970,6 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
 
 <div class="divider"></div>
 
-<!-- TECH STACK -->
 <div class="wrap">
 <section class="section" id="stack">
   <div class="stag">Technology Stack</div>
@@ -1273,7 +999,6 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
 </section>
 </div>
 
-<!-- TIMELINE -->
 <div style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:88px 24px;" id="timeline">
   <div class="wrap">
     <div class="stag">Platform Build Timeline</div>
@@ -1295,7 +1020,7 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
         <div class="tdot"></div>
         <div class="tphase">Phase 3</div>
         <h4>MATM (Micro ATM) — Biometric integration</h4>
-        <p>Built the full Micro ATM integration: multi-phase onboarding with live status polling, biometric XML PID decryption pipeline, daily two-factor authentication, cash withdrawal with credit wallet, 3-tier commission distribution, alternate banking partner referral fallback path with registration fee split, and WhatsApp receipt notifications.</p>
+        <p>Built the full Micro ATM integration: multi-phase onboarding with live status polling, biometric XML PID decryption pipeline, daily two-factor authentication, cash withdrawal with credit wallet, 3-tier commission distribution, alternate banking partner fallback path, and WhatsApp receipt notifications.</p>
       </div>
       <div class="tlitem">
         <div class="tdot"></div>
@@ -1313,26 +1038,24 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
         <div class="tdot"></div>
         <div class="tphase">Phase 6</div>
         <h4>eMitra government portal — the most innovative integration</h4>
-        <p>Integrated MaddoxPay as a licensed service provider within the Rajasthan Government's eMitra portal: AES-encrypted redirect payload decryption, SSO token verification against the eMitra SSO endpoint, dual user mode from a single controller (a boolean flag branches all wallet, commission, and API logic for eMitra operators), eMitra B2B transaction with MD5 checksums and circuit breakers, eMitra service ID re-resolution edge case handling, batch reconciliation job, and full eMitra MIS.</p>
+        <p>Integrated MaddoxPay as a licensed service provider within the Rajasthan Government's eMitra portal: AES-encrypted redirect payload decryption, SSO token verification against the eMitra SSO endpoint, signed transactions behind circuit breakers, batch reconciliation job, and full eMitra MIS.</p>
       </div>
       <div class="tlitem">
         <div class="tdot"></div>
         <div class="tphase">Phase 7</div>
         <h4>Payout, additional services, admin suite maturity</h4>
-        <p>Axis Bank + fallback B2B payout gateway integrations with a webhook infrastructure handling signed callbacks from multiple providers. Added travel booking (railway, bus), tax filing, insurance, and electronic toll tag services. Matured the admin suite: full user chain navigation with Redis-cached hierarchy (version-bumped on tree changes), commission configuration UI, export queue jobs, service sales reports, and the multi-panel admin MIS dashboard.</p>
+        <p>Axis Bank + fallback B2B payout gateway integrations with a webhook infrastructure handling signed callbacks from multiple providers. Added travel booking (railway, bus), tax filing, insurance, and electronic toll tag services. Matured the admin suite: full user chain navigation with Redis-cached hierarchy, commission configuration UI, export queue jobs, service sales reports, and the multi-panel admin MIS dashboard.</p>
       </div>
     </div>
   </div>
 </div>
 
-<!-- SERVICE SPOTLIGHT: AEPS, MATM, DMT -->
 <div style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:88px 24px;">
   <div style="max-width:1160px;margin:0 auto;">
     <div class="stag">Service Engineering Spotlights</div>
     <h2 class="stitle" style="margin-bottom:12px;">The three most architecturally demanding services</h2>
     <p style="font-size:16px;color:var(--muted);max-width:660px;margin-bottom:52px;line-height:1.8;">AEPS, MATM, and DMT sit at the hardest intersection of real-money transactions, biometric hardware, and government infrastructure. Here's the engineering behind each.</p>
 
-    <!-- AEPS -->
     <div class="brief-panel">
       <div class="brief-header">
         <div class="brief-title-group">
@@ -1350,7 +1073,7 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
       <div class="brief-body">
         <div class="brief-col">
           <h4>The Engineering Challenge</h4>
-          <p>AEPS is the hardest service on the platform: biometric hardware (Morpho/Mantra RD devices) outputs an encrypted XML PID block that must be decrypted server-side, the transaction must hit a live UIDAI-compliant gateway, the result must atomically update two wallets and distribute commission across three tiers — all while the government eMitra portal creates a second execution path that reuses the same controller with completely different wallet, commission, and API logic. A single boolean flag on the user record branches the entire request lifecycle.</p>
+          <p>AEPS is the hardest service on the platform: biometric hardware (registered fingerprint devices) outputs an encrypted XML PID block that must be decrypted server-side, the transaction must hit a live UIDAI-compliant gateway, the result must atomically update two wallets and distribute commission across three tiers — all while the government eMitra portal creates a second execution path that follows different wallet and settlement rules.</p>
         </div>
         <div class="brief-col">
           <h4>Key Engineering Decisions</h4>
@@ -1364,21 +1087,8 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
           </ul>
         </div>
       </div>
-      <div class="brief-footer">
-        <span class="pill">BiometricBankingController (20+ injected deps)</span>
-        <span class="pill">BiometricBankingService</span>
-        <span class="pill">DebitWalletService</span>
-        <span class="pill">CreditWalletService</span>
-        <span class="pill">CommissionCalculationService</span>
-        <span class="pill">GovernmentPortalApiService</span>
-        <span class="pill">CircuitBreakerService</span>
-        <span class="pill">ReconciliationJob</span>
-        <span class="pill">SHA256AuditLog</span>
-        <span class="pill">HaversineGeoValidator</span>
-      </div>
     </div>
 
-    <!-- MATM -->
     <div class="brief-panel">
       <div class="brief-header">
         <div class="brief-title-group">
@@ -1401,28 +1111,16 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
         <div class="brief-col">
           <h4>Key Engineering Decisions</h4>
           <ul>
-            <li>AES-encrypted bridge between the SDK popup and the main window — prevents payload tampering during the cross-window callback</li>
+          <li>The SDK popup and the main window talk over an encrypted bridge</li>
             <li>Callback field normaliser abstracts SDK v1 and v2 response schemas into a single internal format — the rest of the service is SDK-version-agnostic</li>
             <li>Multi-stage onboarding with server-side polling: each stage (device reg → biometric reg → bank eKYC) polls the provider API on a timer until confirmed or timed out</li>
-            <li>Alternate banking partner referral fallback: when primary onboarding fails, an alternate partner registration flow triggers with a separate registration fee split logic</li>
             <li>Daily biometric 2FA with the same coordinate-locking and Haversine validation as AEPS</li>
             <li>Commission distribution feeds into the same 3-tier SHA-256 audit trail used across all biometric services</li>
           </ul>
         </div>
       </div>
-      <div class="brief-footer">
-        <span class="pill">MicroAtmController</span>
-        <span class="pill">OnboardingService</span>
-        <span class="pill">SdkCallbackNormaliser</span>
-        <span class="pill">AesPopupBridge</span>
-        <span class="pill">PollingStatusJob</span>
-        <span class="pill">FallbackPartnerService</span>
-        <span class="pill">CommissionCalculationService</span>
-        <span class="pill">BiometricTwoFactorService</span>
-      </div>
     </div>
 
-    <!-- DMT -->
     <div class="brief-panel">
       <div class="brief-header">
         <div class="brief-title-group">
@@ -1440,35 +1138,23 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
       <div class="brief-body">
         <div class="brief-col">
           <h4>The Engineering Challenge</h4>
-          <p>DMT runs two completely separate gateway integrations in parallel — the standard IMPS gateway and an alternate gateway with a different authentication model (JWT + AES-encrypted payload headers reconstructed per-request from a time-bound seed). Both share the same remitter and beneficiary data model but diverge in their transfer lifecycle, webhook shapes, and refund flows. The registration fee — charged once per remitter — must be idempotency-guarded against double charges even under concurrent requests.</p>
+          <p>DMT runs two completely separate gateway integrations in parallel — the standard IMPS gateway and an alternate gateway with a different authentication model. Both share the same remitter and beneficiary data model but diverge in their transfer lifecycle, webhook shapes, and refund flows. The registration fee — charged once per remitter — must be idempotency-guarded against double charges even under concurrent requests.</p>
         </div>
         <div class="brief-col">
           <h4>Key Engineering Decisions</h4>
           <ul>
-            <li>OTP-verified remitter onboarding with Aadhaar-based identity check — configurable per-remitter monthly transfer limit enforced at service layer, not DB constraint</li>
+            <li>OTP-verified remitter onboarding with Aadhaar-based identity check — configurable per-remitter monthly transfer limit</li>
             <li>Penny-drop bank account verification before any beneficiary is confirmed — failed verifications are recorded but do not block future retry</li>
-            <li>Alternate gateway: JWT auth token + AES payload header reconstructed from a time-bound seed on every request — the seed validity window is narrower than typical HTTP timeout, requiring a pre-request freshness check</li>
-            <li>Idempotency guard on registration fee: pessimistic lock on the remitter record during fee deduction prevents double-charge on concurrent requests</li>
-            <li>Pessimistic locking on webhook handler — duplicate provider callbacks on the same transfer attempt are detected and discarded without state mutation</li>
+          <li>The registration fee is guarded against double charging, even under concurrent requests</li>
+          <li>Duplicate provider callbacks are detected and discarded</li>
             <li>Transaction reversal: failed IMPS triggers a wallet refund via the same atomic service used for original debit, with a separate refund audit record</li>
           </ul>
         </div>
-      </div>
-      <div class="brief-footer">
-        <span class="pill">MoneyTransferController</span>
-        <span class="pill">AlternateDmtController</span>
-        <span class="pill">RemitterRepository</span>
-        <span class="pill">BeneficiaryVerificationService</span>
-        <span class="pill">AesHeaderReconstructionService</span>
-        <span class="pill">IdempotencyGuard</span>
-        <span class="pill">WebhookLockHandler</span>
-        <span class="pill">DebitWalletService (refund path)</span>
       </div>
     </div>
   </div>
 </div>
 
-<!-- CTA -->
 <div style="padding:72px 24px;text-align:center;">
   <div style="max-width:580px;margin:0 auto;">
     <div class="stag" style="margin-bottom:14px;">Subodh Kumar</div>
@@ -1482,7 +1168,6 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
   </div>
 </div>
 
-<!-- DISCLAIMER -->
 <div style="padding:60px 24px;">
   <div class="disclaimer">
     <div class="disclaimer-title">&#9888;&#65039; Confidentiality Disclaimer</div>
@@ -1498,7 +1183,6 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
   </div>
 </div>
 
-<!-- FOOTER -->
 <footer class="footer">
   <div class="fl-logo">MaddoxPay</div>
   <div class="fl-sub">Full Platform Case Study · Subodh Kumar — Backend Engineer &amp; AI/ML Developer · 2024–2026</div>
@@ -1516,7 +1200,7 @@ code.ic { background: var(--card2); color: var(--sky); padding: 2px 7px; border-
     <a href="#timeline">Timeline</a>
   </div>
   <div style="margin-top:32px;padding-top:28px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.8;">
-    Built with Laravel 9 / 11 / 13 · PHP 8 · MySQL · Redis · Axis Bank Payout &amp; BBPS · IDBI Bank BBPS · Biometric Banking Gateway · Micro ATM Provider · Domestic Money Transfer Gateways · eMitra (Rajasthan Govt.) · National Document Authority · Yajra DataTables · Maatwebsite Excel · Cartalyst Sentinel · AES Encryption · Circuit Breakers · SHA256 Audit · Repository Pattern · Standalone API Project — no UI framework, pure custom CSS
+    Built with Laravel 9 / 11 / 13 · PHP 8 · MySQL · Redis · Axis Bank Payout &amp; BBPS · a second bank · Biometric Banking Gateway · Micro ATM Provider · Domestic Money Transfer Gateways · eMitra (Rajasthan Govt.) · National Document Authority · Yajra DataTables · Maatwebsite Excel · Cartalyst Sentinel · AES Encryption · Circuit Breakers · SHA256 Audit · Repository Pattern · Standalone API Project — no UI framework, pure custom CSS
   </div>
 </footer>
 

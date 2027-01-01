@@ -70,7 +70,7 @@ index at local disk: `export ASSISTANT_DATA_DIR=/tmp/assistant_data`.
 
 ## Updating the knowledge base
 
-Edit the files in `knowledge/` (or regenerate `projects.md` from `../src/data/projects.json`)
+Edit the files in `knowledge/` (keep `projects.md` in step with the site by hand)
 and re-run `python ingest.py`. Every chunk keeps `source`, `section_id`, and `url`
 metadata so Phase 1 answers can cite sources and deep-link to the right portfolio section.
 

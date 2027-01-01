@@ -34,17 +34,17 @@
     if (typedStarted) return;            // defer-time and window.load both call this
     var el = document.getElementById('typed-tagline');
     if (!el || typeof Typed === 'undefined') {
-      if (el) el.textContent = 'AI Engineer · ML · Generative AI · RAG Systems';
+      if (el) el.textContent = 'AI Engineer · Backend Engineer · Product Builder';
       return;
     }
     typedStarted = true;
     new Typed('#typed-tagline', {
       strings: [
         'AI / ML Engineer',
+        'Backend Engineer',
+        'Product Builder',
         'Generative AI &amp; RAG Systems',
-        'Predictive ML &amp; Data Science',
-        'FastAPI Model Serving',
-        'Vector Search &amp; Embeddings'
+        'Predictive ML &amp; Data Science'
       ],
       typeSpeed: 46, backSpeed: 26, backDelay: 2000, loop: true, smartBackspace: true
     });
@@ -131,22 +131,6 @@
     sections.forEach(function (s) { secObs.observe(s); });
   }
 
-  /* ── GitHub tech bars ── */
-  var bars = document.querySelectorAll('.gh-bar i');
-  if ('IntersectionObserver' in window && bars.length) {
-    var barObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.style.width = (entry.target.dataset.w || 60) + '%';
-          barObs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.5 });
-    bars.forEach(function (b) { barObs.observe(b); });
-  } else {
-    bars.forEach(function (b) { b.style.width = (b.dataset.w || 60) + '%'; });
-  }
-
   /* ── Contact form → Web3Forms (delivers to email) ── */
   var form = document.getElementById('contactForm');
   if (form) {
@@ -176,26 +160,6 @@
         .catch(function () {
           reset('<i class="fas fa-exclamation-triangle"></i> Failed — email me instead');
         });
-    });
-  }
-
-  /* ── Projects category filter ── */
-  var filterBtns = document.querySelectorAll('.project-filter');
-  var projectCards = document.querySelectorAll('.project-grid .project-card');
-  if (filterBtns.length && projectCards.length) {
-    filterBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var filter = btn.getAttribute('data-filter');
-        filterBtns.forEach(function (b) {
-          var active = b === btn;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-        projectCards.forEach(function (card) {
-          var show = filter === 'all' || card.getAttribute('data-category') === filter;
-          card.classList.toggle('is-hidden', !show);
-        });
-      });
     });
   }
 }());
